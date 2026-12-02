@@ -1,0 +1,1858 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16261F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Il Natale di Bianca – La missione delle 24 stelline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Mulish:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F7F1E6; --gold:#C6A15B; --gold-soft:#E4C98C; --gold-deep:#9C7A38;
+  --forest:#233D32; --forest-deep:#16261F; --red:#8F3438; --snow:#FFFFFF;
+  --bg:#F7F1E6; --surface:#FFFFFF; --surface-2:#FBF7EF; --ink:#233D32; --ink-soft:#4F6158;
+  --line:rgba(35,61,50,.14); --accent:#8F3438; --shadow:0 10px 30px -18px rgba(22,38,31,.45);
+  --tile-locked:#2B4438; --nav-bg:rgba(247,241,230,.92);
+  --serif:"Fraunces", Georgia, "Times New Roman", serif;
+  --sans:"Mulish", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#13211B; --surface:#1B2E25; --surface-2:#20362C; --ink:#F7F1E6; --ink-soft:#C9C2B3;
+    --line:rgba(247,241,230,.14); --accent:#D98A86; --shadow:0 12px 30px -16px rgba(0,0,0,.7);
+    --tile-locked:#22372D; --nav-bg:rgba(19,33,27,.92); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#13211B; --surface:#1B2E25; --surface-2:#20362C; --ink:#F7F1E6; --ink-soft:#C9C2B3;
+  --line:rgba(247,241,230,.14); --accent:#D98A86; --shadow:0 12px 30px -16px rgba(0,0,0,.7);
+  --tile-locked:#22372D; --nav-bg:rgba(19,33,27,.92); color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:#0A1511}
+img,svg{max-width:100%;display:block}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0;letter-spacing:-.01em}
+p{margin:0 0 .9em}
+
+/* ---------- Top bar ---------- */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;color:var(--cream);
+  background:radial-gradient(1px 1px at 12% 28%,rgba(255,247,226,.8),transparent),radial-gradient(1px 1px at 31% 62%,rgba(255,247,226,.5),transparent),radial-gradient(1.2px 1.2px at 47% 22%,rgba(255,247,226,.7),transparent),radial-gradient(1px 1px at 58% 70%,rgba(255,247,226,.45),transparent),radial-gradient(1px 1px at 72% 34%,rgba(255,247,226,.6),transparent),radial-gradient(1.3px 1.3px at 88% 58%,rgba(255,247,226,.7),transparent),linear-gradient(180deg,#0A1511 0%,#13261E 100%)}
+.topbar::after{content:"";position:absolute;left:0;right:0;bottom:-15px;height:26px;background-image:var(--garland,none);background-repeat:repeat-x;background-size:300px 26px;background-position:center top;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+.topbar .wrap{display:flex;align-items:center;gap:10px;height:56px}
+.brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0;background:none;border:0;padding:0;text-align:left;color:inherit}
+.brand svg{width:40px;height:40px;flex:none;filter:drop-shadow(0 0 6px rgba(255,226,160,.55))}
+.brand span{font-family:var(--serif);font-size:20px;font-weight:600;color:#EBD7A6;letter-spacing:.01em;text-shadow:0 0 12px rgba(255,214,140,.35);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{width:42px;height:42px;border-radius:50%;border:1px solid rgba(198,161,91,.5);background:radial-gradient(circle at 35% 30%,rgba(255,240,200,.16),rgba(0,0,0,.2) 75%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 2px 6px rgba(0,0,0,.35);display:grid;place-items:center;color:#EBD7A6;flex:none}
+.iconbtn svg{width:20px;height:20px}
+.iconbtn[aria-pressed="true"]{background:radial-gradient(circle at 35% 30%,#F3DCA0,#C6A15B 70%);border-color:#E9CF95;color:#16261F;box-shadow:0 0 12px rgba(233,207,149,.55),inset 0 1px 0 rgba(255,255,255,.4)}
+.preview-banner{background:var(--red);color:var(--snow);font-size:14px;font-weight:700}
+.preview-banner .wrap{display:flex;align-items:center;gap:10px;min-height:44px;padding-top:6px;padding-bottom:6px}
+.preview-banner select{font:inherit;font-weight:600;border-radius:8px;border:0;padding:6px 8px;background:var(--snow);color:var(--red);max-width:48%}
+.preview-banner button{margin-left:auto;border:1px solid rgba(255,255,255,.6);background:transparent;color:var(--snow);border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;background:var(--forest-deep);color:var(--cream);overflow:hidden}
+.hero-art{position:relative;height:clamp(260px,72vw,max(340px,30vw))}
+.hero-art svg{width:100%;height:100%}
+.hero-title{position:absolute;left:0;right:0;top:30px;text-align:center;padding:0 16px;pointer-events:none}
+.hero-title h1{font-size:clamp(30px,9vw,42px);font-weight:600;color:var(--cream);text-shadow:0 2px 18px rgba(0,0,0,.4)}
+.hero-title p{font-family:var(--serif);font-style:italic;color:var(--gold-soft);font-size:clamp(16px,4.6vw,19px);margin:4px 0 0}
+.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.snow i{position:absolute;top:-10px;width:5px;height:5px;border-radius:50%;background:#fff;opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(18px,360px,0)}}
+.twinkle{animation:tw 3.2s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.95}50%{opacity:.25}}
+.tl{animation:tl 2.6s ease-in-out infinite}
+@keyframes tl{0%,100%{opacity:1}50%{opacity:.35}}
+.smoke{animation:smoke 6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes smoke{0%{transform:translate(0,4px);opacity:.15}50%{opacity:.4}100%{transform:translate(6px,-8px);opacity:.1}}
+.bob{animation:bob 4.5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+
+.greet{background:var(--surface);border-radius:22px;margin:-26px auto 0;position:relative;z-index:2;padding:20px 20px 18px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.greet h2{font-size:23px}
+.greet .date{color:var(--ink-soft);font-size:15px;margin-top:4px;text-transform:none}
+.progress{margin-top:16px;display:flex;align-items:center;gap:14px}
+.progress .count{font-family:var(--serif);font-size:30px;font-weight:600;line-height:1;white-space:nowrap}
+.progress .count small{font-size:16px;color:var(--ink-soft);font-weight:400}
+.bar{flex:1;height:12px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden}
+.bar b{display:block;height:100%;background:linear-gradient(90deg,var(--gold-deep),var(--gold),var(--gold-soft));border-radius:999px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.today-cta{margin-top:16px}
+
+.countdown{margin-top:16px;background:var(--forest);color:var(--cream);border-radius:16px;padding:16px;text-align:center}
+.countdown p{margin:0 0 8px;font-family:var(--serif);font-style:italic;color:var(--gold-soft)}
+.cd{display:flex;justify-content:center;gap:8px}
+.cd div{min-width:62px;background:rgba(247,241,230,.08);border-radius:12px;padding:8px 4px}
+.cd b{display:block;font-family:var(--serif);font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}
+.cd span{font-size:12px;color:var(--gold-soft)}
+
+/* ---------- Calendar ---------- */
+.section-title{display:flex;align-items:baseline;justify-content:space-between;margin:30px 0 14px;gap:12px}
+.section-title h2{font-size:24px}
+.section-title span{font-size:14px;color:var(--ink-soft)}
+.calendar{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 10px;padding-bottom:12px}
+.win{position:relative;aspect-ratio:3/4;border:0;padding:0;border-radius:999px 999px 10px 10px;overflow:hidden;background:var(--tile-locked);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;color:var(--cream);box-shadow:inset 0 0 0 3px rgba(247,241,230,.12),0 6px 14px -10px rgba(0,0,0,.6);transition:transform .2s ease}
+.win:active{transform:scale(.96)}
+.win::before,.win::after{content:"";position:absolute;background:rgba(22,38,31,.55);pointer-events:none}
+.win::before{left:50%;top:0;bottom:0;width:3px;transform:translateX(-50%)}
+.win::after{left:0;right:0;top:48%;height:3px}
+.win .num{position:relative;z-index:2;font-family:var(--serif);font-size:26px;font-weight:600;line-height:1;margin-bottom:10px;font-variant-numeric:lining-nums}
+.win .lock{position:absolute;z-index:2;top:22%;left:50%;transform:translateX(-50%);width:18px;opacity:.55}
+.win.locked{color:rgba(247,241,230,.5);background:linear-gradient(180deg,#2E4A3D 0%,var(--tile-locked) 100%)}
+.win.locked .frost{position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.13) 0 2px,transparent 3px),radial-gradient(circle at 70% 60%,rgba(255,255,255,.1) 0 2px,transparent 3px),radial-gradient(circle at 45% 80%,rgba(255,255,255,.09) 0 1.5px,transparent 2.5px);background-size:22px 22px,26px 26px,18px 18px}
+.win.open{background:radial-gradient(120% 90% at 50% 35%,#FFE7AE 0%,#E9C37A 38%,#B88A3F 100%);color:var(--forest-deep);box-shadow:inset 0 0 0 3px rgba(255,255,255,.35),0 0 22px -4px rgba(233,195,122,.8)}
+.win.open::before,.win.open::after{background:rgba(120,82,30,.35)}
+.win.today{animation:glow 2.6s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:inset 0 0 0 3px rgba(255,255,255,.45),0 0 14px -2px rgba(233,195,122,.7)}50%{box-shadow:inset 0 0 0 3px rgba(255,255,255,.6),0 0 30px 2px rgba(233,195,122,.95)}}
+.win .tag{position:absolute;z-index:2;top:14%;left:50%;transform:translateX(-50%);font-size:11px;font-weight:800;background:var(--red);color:var(--snow);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.win.done{background:radial-gradient(110% 80% at 50% 30%,#2F5444 0%,#1B3128 100%);color:var(--gold-soft);box-shadow:inset 0 0 0 3px rgba(198,161,91,.55)}
+.win.done .starmark{position:absolute;z-index:2;top:16%;left:50%;transform:translateX(-50%);width:46%;color:var(--gold);filter:drop-shadow(0 0 8px rgba(228,201,140,.6))}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--ink-soft);margin:6px 0 28px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:16px;border-radius:999px 999px 3px 3px;display:inline-block}
+
+/* ---------- Buttons ---------- */
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border-radius:999px;border:0;font-weight:800;font-size:17px;padding:14px 22px;letter-spacing:.02em;text-align:center}
+.btn-gold{background:linear-gradient(180deg,#D8B46C,var(--gold) 55%,#B08D4B);color:var(--forest-deep);box-shadow:0 10px 22px -12px rgba(156,122,56,.9),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn-red{background:var(--red);color:var(--snow);box-shadow:0 10px 22px -12px rgba(143,52,56,.9)}
+.btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink);font-weight:700}
+.btn-small{min-height:44px;font-size:15px;width:auto;padding:10px 18px}
+.btn[disabled]{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row .btn{flex:1 1 160px}
+
+/* ---------- Day screen ---------- */
+.day-head{background:var(--forest-deep);color:var(--cream);padding:20px 0 0}
+.back{display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:var(--gold-soft);font-weight:700;padding:10px 0;min-height:44px}
+.back svg{width:18px}
+.day-art{border-radius:160px 160px 18px 18px;overflow:hidden;margin:6px auto 0;max-width:420px;box-shadow:inset 0 0 0 3px rgba(198,161,91,.4)}
+.day-art svg{width:100%;height:auto}
+.day-meta{text-align:center;padding:18px 0 22px}
+.day-meta .n{font-family:var(--serif);font-style:italic;color:var(--gold-soft);font-size:18px}
+.day-meta h1{font-size:clamp(28px,8vw,36px);margin-top:4px}
+.badge{display:inline-block;margin-top:10px;background:var(--red);color:var(--snow);font-size:13px;font-weight:800;border-radius:999px;padding:4px 12px}
+.story{font-family:var(--serif);font-size:19px;line-height:1.7;padding:26px 0 6px}
+.story p:first-child::first-letter{font-size:3.1em;float:left;line-height:.85;padding:6px 8px 0 0;color:var(--gold-deep);font-weight:600}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;margin:18px 0;box-shadow:var(--shadow)}
+.panel h3{font-size:20px;margin-bottom:8px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.fact{background:var(--surface-2);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.fact b{display:block;font-size:13px;color:var(--ink-soft);font-weight:700}
+.fact span{font-family:var(--serif);font-size:17px}
+.fact.wide{grid-column:1/-1}
+.summary{color:var(--ink-soft)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{margin:0 0 10px}
+.steps button{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;background:var(--surface-2);border:1px solid var(--line);border-radius:16px;padding:14px;min-height:56px}
+.steps .ck{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;font-family:var(--serif);font-weight:600;font-size:15px;color:var(--gold-deep)}
+.steps button[aria-pressed="true"]{background:color-mix(in srgb,var(--gold) 14%,var(--surface))}
+.steps button[aria-pressed="true"] .ck{background:var(--gold);color:var(--forest-deep)}
+.steps button[aria-pressed="true"] .txt{text-decoration:line-through;text-decoration-color:rgba(156,122,56,.6);opacity:.75}
+.note{border-left:4px solid var(--gold);background:var(--surface-2);padding:12px 14px;border-radius:0 14px 14px 0;font-size:15px;margin:14px 0}
+.note.safety{border-color:var(--red)}
+.readaloud{font-family:var(--serif);font-style:italic;font-size:18px;line-height:1.7}
+.closing{text-align:center;font-family:var(--serif);font-style:italic;font-size:20px;color:var(--gold-deep);padding:10px 8px 4px}
+:root[data-theme="dark"] .closing{color:var(--gold-soft)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .closing,:root:not([data-theme="light"]) .story p:first-child::first-letter{color:var(--gold-soft)}}
+textarea,input[type=text]{width:100%;font:inherit;font-size:17px;color:var(--ink);background:var(--surface-2);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
+textarea{min-height:110px;resize:vertical;line-height:1.5}
+label.lbl{display:block;font-weight:700;font-size:15px;margin:0 0 6px}
+.muted{color:var(--ink-soft);font-size:15px}
+.done-box{text-align:center;background:var(--forest);color:var(--cream);border-radius:20px;padding:20px;margin:18px 0}
+.done-box svg{width:54px;margin:0 auto 6px;color:var(--gold)}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.thumbs button{padding:0;border:0;border-radius:12px;overflow:hidden;aspect-ratio:1;background:var(--surface-2)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.parch-frame{aspect-ratio:210/297;border-radius:4px;overflow:hidden;background:#EFE3C8;box-shadow:0 18px 40px -20px rgba(22,38,31,.6)}
+.parch-frame img{width:100%;height:100%;display:block}
+.thumbs.pick button{position:relative;border:3px solid transparent}
+.thumbs.pick button[aria-pressed="true"]{border-color:var(--gold)}
+.thumbs.pick button[aria-pressed="false"] img{opacity:.55}
+.pick-n{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--forest-deep);font-weight:800;font-size:15px;display:grid;place-items:center}
+.spacer{height:110px}
+
+/* ---------- Bottom nav ---------- */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--nav-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.nav .wrap{display:flex;justify-content:space-around}
+.nav button{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 8px;min-height:60px;font-size:12px;font-weight:700;color:var(--ink-soft)}
+.nav svg{width:24px;height:24px}
+.nav button[aria-current="page"]{color:var(--accent)}
+
+/* ---------- Generic pages ---------- */
+.page-head{padding:34px 0 8px}
+.page-head h1{font-size:32px}
+.page-head p{color:var(--ink-soft);margin-top:6px}
+.empty{text-align:center;padding:30px 10px;color:var(--ink-soft)}
+.empty svg{width:70px;margin:0 auto 10px}
+.album-day h3{font-size:18px;margin:20px 0 4px}
+.diary-item{margin:14px 0}
+.diary-item h3{font-size:18px;margin-bottom:6px}
+.setting{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.setting:last-child{border-bottom:0}
+.setting b{display:block}
+.switch{flex:none;width:58px;height:34px;border-radius:999px;border:0;background:var(--line);position:relative;transition:background .2s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:28px;height:28px;border-radius:50%;background:var(--snow);box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .2s}
+.switch[aria-checked="true"]{background:var(--gold)}
+.switch[aria-checked="true"]::after{transform:translateX(24px)}
+.status-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
+select.field{width:100%;font:inherit;font-size:17px;color:var(--ink);background:var(--surface-2);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
+
+/* ---------- Stars / final ---------- */
+.sky{background:radial-gradient(130% 90% at 50% 0%,#2C4A3D 0%,var(--forest-deep) 70%);color:var(--cream);min-height:100%}
+.constellation{position:relative;max-width:420px;margin:0 auto}
+.constellation svg{width:100%;height:auto}
+.letter{background:#FBF6EC;color:#2B3A31;border-radius:6px 6px 20px 20px;padding:28px 22px;font-family:var(--serif);font-size:18px;line-height:1.75;box-shadow:0 24px 50px -24px rgba(0,0,0,.7);position:relative;margin:24px 0}
+.letter::before{content:"";position:absolute;inset:8px;border:1px solid rgba(198,161,91,.45);border-radius:2px 2px 14px 14px;pointer-events:none}
+.letter .sign{font-style:italic;text-align:right;font-size:22px;color:#8F3438;margin-top:10px}
+.letter .ps{font-size:16px;font-style:italic;color:#5A6A60;margin-top:14px}
+
+/* ---------- Celebration ---------- */
+.celebrate{position:fixed;inset:0;z-index:100;background:radial-gradient(120% 80% at 50% 30%,#2F5444 0%,#16261F 55%,#0E1914 100%);color:var(--cream);overflow-y:auto;-webkit-overflow-scrolling:touch;opacity:0;transition:opacity .5s ease;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.celebrate.show{opacity:1}
+.cel-inner{max-width:520px;margin:0 auto;padding:28px 22px 40px;text-align:center;position:relative;z-index:2}
+.cel-star{position:relative;width:min(62vw,240px);aspect-ratio:1;margin:10px auto 0}
+.cel-star .rays{position:absolute;inset:-30%;background:repeating-conic-gradient(from 0deg,rgba(228,201,140,.22) 0deg 6deg,transparent 6deg 22deg);border-radius:50%;-webkit-mask:radial-gradient(circle,#000 20%,transparent 68%);mask:radial-gradient(circle,#000 20%,transparent 68%);animation:spin 26s linear infinite;opacity:0;transition:opacity 1.2s ease .6s}
+.celebrate.lit .rays{opacity:1}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cel-star svg{position:relative;width:100%;height:100%;transform:scale(.2) rotate(-40deg);opacity:0;transition:transform 1.3s cubic-bezier(.2,1.4,.3,1),opacity .6s ease}
+.celebrate.lit .cel-star svg{transform:scale(1) rotate(0);opacity:1}
+.cel-star .halo{position:absolute;inset:10%;border-radius:50%;background:radial-gradient(circle,rgba(255,226,160,.85),rgba(255,226,160,0) 70%);filter:blur(6px);opacity:0;transform:scale(.4);transition:opacity 1s ease .3s,transform 1.6s ease .3s}
+.celebrate.lit .halo{opacity:1;transform:scale(1.25)}
+.cel-count{display:inline-flex;align-items:center;gap:10px;margin:18px auto 0;background:rgba(247,241,230,.08);border:1px solid rgba(198,161,91,.5);border-radius:999px;padding:8px 18px;font-family:var(--serif);font-size:22px;opacity:0;transition:opacity .6s ease 1.3s}
+.celebrate.lit .cel-count{opacity:1}
+.cel-count svg{width:22px;color:var(--gold)}
+.cel-lines .l{opacity:0;transform:translateY(12px);transition:opacity .8s ease,transform .8s ease}
+.cel-lines .l.in{opacity:1;transform:none}
+.cel-lines h2{font-size:clamp(25px,7.4vw,32px);color:var(--gold-soft);margin:22px 0 12px;letter-spacing:.01em}
+.cel-lines p{font-family:var(--serif);font-size:19px;line-height:1.6;color:var(--cream);margin:0 0 10px}
+.gift{margin:24px auto 0;background:linear-gradient(180deg,#9E3B40,var(--red));border-radius:22px;padding:22px 18px 20px;box-shadow:0 20px 40px -20px rgba(0,0,0,.8),inset 0 0 0 2px rgba(228,201,140,.5);position:relative}
+.gift svg{width:84px;margin:-62px auto 6px}
+.gift strong{display:block;font-family:var(--serif);font-weight:600;font-size:clamp(21px,6vw,26px);line-height:1.3;color:var(--snow)}
+.cel-actions{margin-top:26px;display:grid;gap:12px}
+.cel-actions .btn-ghost{color:var(--cream);border-color:rgba(247,241,230,.3)}
+.preview-note{display:inline-block;margin-bottom:6px;background:rgba(143,52,56,.85);color:#fff;font-size:13px;font-weight:800;border-radius:999px;padding:4px 12px}
+.sparkles{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.sparkles i{position:absolute;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle,#FFF3D0,#E4C98C 50%,transparent 70%);opacity:0;animation:spark 2.8s ease-out forwards}
+@keyframes spark{0%{opacity:0;transform:translate(0,0) scale(.4)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.1)}}
+
+/* ---------- Modals / toast ---------- */
+.modal{position:fixed;inset:0;z-index:120;background:rgba(10,18,14,.78);display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px calc(env(safe-area-inset-bottom,0px) + 16px)}
+.modal .box{background:var(--surface);color:var(--ink);border-radius:20px;max-width:480px;width:100%;max-height:100%;overflow:auto;padding:20px}
+.modal img{width:100%;height:auto;border-radius:12px}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);transform:translateX(-50%) translateY(20px);z-index:130;background:var(--forest-deep);color:var(--cream);padding:12px 18px;border-radius:14px;font-size:15px;font-weight:600;max-width:calc(100% - 32px);opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.view{animation:enter .45s ease}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .snow{display:none}
+}
+@media (min-width:600px){.calendar{grid-template-columns:repeat(6,1fr)}}
+</style>
+</head>
+<body>
+
+<!-- Sprite grafico: Lumi, Fiocco, stelle, filtri di luce e icone -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="lumiGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFE9B0" stop-opacity=".8"/>
+      <stop offset="45%" stop-color="#F3CF7E" stop-opacity=".22"/>
+      <stop offset="100%" stop-color="#F3CF7E" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lumiBody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF0C2"/>
+      <stop offset="55%" stop-color="#E6C274"/>
+      <stop offset="100%" stop-color="#B98F45"/>
+    </linearGradient>
+    <linearGradient id="skyV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#060F0B"/>
+      <stop offset="55%" stop-color="#10241C"/>
+      <stop offset="100%" stop-color="#2B4A3D"/>
+    </linearGradient>
+    <linearGradient id="aurora" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7FC8A6" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#7FC8A6" stop-opacity=".22"/>
+      <stop offset="65%" stop-color="#C6A15B" stop-opacity=".14"/>
+      <stop offset="100%" stop-color="#C6A15B" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="snowG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#CFDCD6"/>
+    </linearGradient>
+    <linearGradient id="snowFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C9D6D0"/>
+      <stop offset="100%" stop-color="#7E968C"/>
+    </linearGradient>
+    <radialGradient id="moonG" cx="40%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#FFFDF4"/>
+      <stop offset="100%" stop-color="#E6DCC3"/>
+    </radialGradient>
+    <radialGradient id="winGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFC766" stop-opacity=".7"/>
+      <stop offset="100%" stop-color="#FFC766" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pane" cx="50%" cy="60%" r="70%">
+      <stop offset="0%" stop-color="#FFF0C4"/>
+      <stop offset="60%" stop-color="#FFC765"/>
+      <stop offset="100%" stop-color="#E39A3E"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFF1C9" stop-opacity=".55"/>
+      <stop offset="100%" stop-color="#FFF1C9" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="trail" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF4D6" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#FFE39A" stop-opacity=".95"/>
+    </linearGradient>
+    <filter id="glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="glowS" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="blur3" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="blur6" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="blur14" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="14"/></filter>
+  </defs>
+  <symbol id="lumi" viewBox="0 0 100 100">
+    <circle cx="50" cy="53" r="48" fill="url(#lumiGlow)"/>
+    <g stroke="#FFF3D0" stroke-linecap="round" opacity=".75"><path d="M50 3 V14 M50 91 V99 M3 53 H13 M87 53 H97" stroke-width="1.1"/><path d="M20 22 l5 5 M80 22 l-5 5" stroke-width=".8"/></g>
+    <path d="M50 20 L59.4 41.06 L82.34 43.49 L65.22 58.94 L69.98 81.51 L50 70 L30.02 81.51 L34.78 58.94 L17.66 43.49 L40.6 41.06 Z" fill="#D7B260" stroke="#D7B260" stroke-width="7" stroke-linejoin="round"/>
+    <g stroke-linejoin="round">
+      <path d="M50 54 L50 20 L40.6 41.06Z" fill="#FFF1C6"/><path d="M50 54 L50 20 L59.4 41.06Z" fill="#F2D68E"/>
+      <path d="M50 54 L59.4 41.06 L82.34 43.49Z" fill="#F7DFA0"/><path d="M50 54 L82.34 43.49 L65.22 58.94Z" fill="#D9B262"/>
+      <path d="M50 54 L65.22 58.94 L69.98 81.51Z" fill="#E2BD6E"/><path d="M50 54 L69.98 81.51 L50 70Z" fill="#C39A4C"/>
+      <path d="M50 54 L50 70 L30.02 81.51Z" fill="#D2AB5C"/><path d="M50 54 L30.02 81.51 L34.78 58.94Z" fill="#B88F42"/>
+      <path d="M50 54 L34.78 58.94 L17.66 43.49Z" fill="#F0D28A"/><path d="M50 54 L17.66 43.49 L40.6 41.06Z" fill="#FFEBB4"/>
+    </g>
+    <path d="M42.5 54.5 q2.8 2.4 5.6 0 M52 54.5 q2.8 2.4 5.6 0" stroke="#6B4A1E" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    <path d="M47.6 60.4 q2.4 1.9 4.8 0" stroke="#6B4A1E" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+    <circle cx="40.5" cy="59" r="2.6" fill="#E39A78" opacity=".28"/><circle cx="59.5" cy="59" r="2.6" fill="#E39A78" opacity=".28"/>
+  </symbol>
+  <symbol id="star" viewBox="0 0 100 100">
+    <path d="M50 14 L60.6 37.6 L86.3 40.3 L67.1 57.6 L72.4 82.9 L50 70 L27.6 82.9 L32.9 57.6 L13.7 40.3 L39.4 37.6 Z" fill="currentColor" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="fiocco" viewBox="0 0 100 120">
+    <circle cx="82" cy="86" r="20" fill="url(#winGlow)"/>
+    <path d="M50 30 Q44 10 30 6 Q26 5 27 9" stroke="#1F3D31" stroke-width="2" fill="none"/>
+    <path d="M37 44 Q40 22 30 8 Q48 14 62 44 Z" fill="#1F3D31"/>
+    <circle cx="28" cy="8" r="3.4" fill="#EDE6D6"/>
+    <rect x="35" y="41" width="30" height="5" rx="2.5" fill="#7E2F33"/>
+    <circle cx="50" cy="54" r="10" fill="#E6C9AE"/>
+    <path d="M40 52 L34 48 L40 56Z M60 52 L66 48 L60 56Z" fill="#DDBB9E"/>
+    <path d="M45 54 q1.6 1.3 3.2 0 M51.8 54 q1.6 1.3 3.2 0 M47.8 58.4 q2.2 1.6 4.4 0" stroke="#5A3E26" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+    <path d="M36 66 Q50 60 64 66 L70 100 Q50 106 30 100 Z" fill="#23443A"/>
+    <path d="M38 64 Q50 70 62 64" stroke="#7E2F33" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M33 86 Q50 90 67 86" stroke="#C6A15B" stroke-width="2" fill="none"/>
+    <path d="M42 101 v10 M58 101 v10" stroke="#2A1E17" stroke-width="5" stroke-linecap="round"/>
+    <path d="M63 72 Q72 74 78 79" stroke="#23443A" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M80 74 v5" stroke="#8A6A30" stroke-width="1.4"/>
+    <rect x="76" y="79" width="9" height="12" rx="2" fill="#FFD98A" stroke="#8A6A30" stroke-width="1.4"/>
+  </symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 10v9.5h5v-5h3v5h5V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.5 6 .7-4.5 4.1 1.2 5.9L12 16.8l-5.3 2.9 1.2-5.9-4.5-4.1 6-.7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5Zm0 0v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m16 9.5 5 5m0-5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 17.5V6l10-2v11.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="6.8" cy="17.5" r="2.3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16.8" cy="15.5" r="2.3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 100 100"><rect x="14" y="44" width="72" height="48" rx="6" fill="#F7F1E6"/><rect x="10" y="32" width="80" height="16" rx="5" fill="#FFFFFF"/><rect x="44" y="32" width="12" height="60" fill="#C6A15B"/><path d="M50 32 C38 10 18 16 26 28 C30 33 42 32 50 32 C58 32 70 33 74 28 C82 16 62 10 50 32Z" fill="#E4C98C" stroke="#C6A15B" stroke-width="3"/></symbol>
+</svg>
+
+<div id="app" aria-live="polite"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* =====================================================================
+   IL NATALE DI BIANCA – La missione delle 24 stelline
+   Dati delle 24 giornate: modificabili qui sotto.
+   ===================================================================== */
+const DAYS = [
+{ n:1, title:"La prima stellina", art:"arrivo", star:"Stellina della Squadra",
+  story:[
+   "Era una notte di silenzio e neve quando, dietro il vetro della finestra, comparve una piccola luce dorata. Non era un lampione e non era la luna: era Lumi, la stellina più giovane del cielo del Polo Nord.",
+   "«Ciao, Bianca» sussurrò. «Babbo Natale ha perso le ventiquattro stelline che illuminano il suo villaggio, e senza di loro il Natale rischia di restare al buio. Ho cercato a lungo una famiglia speciale che potesse aiutarmi… e ho trovato voi.»",
+   "Bianca la guardò con i suoi occhi grandi, e Lumi capì di aver scelto bene."],
+  summary:"Fondate la vostra squadra natalizia e nominate Bianca capitana.",
+  steps:[
+   "Mettetevi comodi tutti e tre, con Bianca in braccio a uno di voi.",
+   "Andrea e Beatrice propongono a turno qualche nome per la squadra natalizia.",
+   "Scegliete insieme il nome che vi fa sorridere di più. Se volete, scrivetelo qui sotto: comparirà nel saluto del villaggio.",
+   "Nominate Bianca capitana ufficiale: proclamatelo ad alta voce, con tutta la solennità che merita.",
+   "Pronunciate insieme il nome della squadra e scattate una fotografia."],
+  duration:"5 minuti", materials:"Lo smartphone per la fotografia",
+  closing:"La squadra è nata, e ha già la capitana più dolce del mondo.", team:true },
+
+{ n:2, title:"Il sorriso magico", art:"sorriso", star:"Stellina del Sorriso",
+  story:[
+   "Il secondo giorno Lumi notò una cosa straordinaria: ogni volta che Bianca sorrideva, le sue cinque punte si accendevano come lanterne.",
+   "Fiocco, l’elfo aiutante, arrivò di corsa con il suo luminometro, inciampò sul tappeto e misurò comunque: «Incredibile! Un sorriso di Bianca vale quanto cento candeline!»",
+   "Per recuperare la seconda stellina, serviva proprio quella magia."],
+  summary:"Sfida tra mamma e papà: chi fa sorridere di più Bianca?",
+  steps:[
+   "Decidete chi comincia: Andrea o Beatrice.",
+   "Ognuno ha un paio di minuti per far sorridere Bianca con espressioni buffe, voci strane, canzoncine e smorfie.",
+   "Restate a una distanza comoda e usate un volume gentile: niente rumori forti o movimenti bruschi vicino al suo viso.",
+   "Bianca decide il vincitore con il suo sorriso più grande.",
+   "Se Bianca è stanca o non ha voglia di giocare, la sfida si fa in un altro momento: la stellina vale lo stesso."],
+  duration:"5-10 minuti", materials:"Nessuno",
+  closing:"Il sorriso di Bianca è la luce più potente del villaggio." },
+
+{ n:3, title:"Una canzone per il Natale", art:"musica", star:"Stellina della Melodia",
+  story:[
+   "Nel laboratorio di Babbo Natale c’era un grande guaio: Fiocco aveva dimenticato la canzone che fa brillare le stelle.",
+   "Ci aveva provato in tutti i modi, ma gli uscivano soltanto stonature e un buffo fischio dal naso. Lumi rise di cuore: «Non importa, Fiocco. Ci serve una canzone nuova, scritta apposta per una bambina speciale.»"],
+  summary:"Inventate una piccola canzone dedicata a Bianca.",
+  steps:[
+   "Scegliete una melodia che conoscete bene: una ninna nanna, “Fra Martino” o un canto di Natale.",
+   "Cambiate le parole mettendoci dentro Bianca, la vostra squadra e Lumi. Non serve la rima perfetta: conta il cuore.",
+   "Cantatela insieme con voce dolce, guardando Bianca.",
+   "Se vi piace, registratela con il telefono: diventerà la canzone ufficiale del vostro Natale."],
+  duration:"5-10 minuti", materials:"Nessuno",
+  closing:"Da oggi il cielo del Polo Nord ha una canzone in più: quella di Bianca." },
+
+{ n:4, title:"La fotografia incantata", art:"foto", star:"Stellina del Ricordo",
+  story:[
+   "«Sapete perché le stelle amano tanto le fotografie di famiglia?» chiese Lumi, accoccolata sul bordo della mensola.",
+   "«Perché una fotografia scattata con amore trattiene un pezzetto di magia. Passano gli anni, ma quella luce resta lì, intatta.» E così la quarta stellina si nascose proprio dentro un abbraccio, in attesa di essere fotografata."],
+  summary:"Scattate una foto di famiglia in un momento spontaneo di coccole.",
+  steps:[
+   "Niente pose: aspettate un momento naturale di coccole tutti e tre.",
+   "Appoggiate il telefono su una superficie stabile e usate l’autoscatto, oppure scattate a turno.",
+   "Fate qualche scatto e scegliete il vostro preferito.",
+   "Se volete, aggiungetelo all’album del Natale qui nell’app."],
+  duration:"5 minuti", materials:"Lo smartphone",
+  closing:"Questa fotografia custodisce un pezzetto di magia per sempre." },
+
+{ n:5, title:"Il messaggio segreto", art:"lettera", star:"Stellina delle Parole",
+  story:[
+   "Mettendo in ordine il laboratorio, Fiocco trovò sotto una montagna di nastri una lettera d’amore dimenticata da chissà quanti Natali. La carta era ingiallita, ma brillava ancora.",
+   "«Le parole affettuose sono come le braci del camino» spiegò Lumi. «Continuano a scaldare anche dopo tanto tempo.»"],
+  summary:"Andrea e Beatrice si scrivono un piccolo messaggio affettuoso.",
+  steps:[
+   "Prendete due foglietti e una penna.",
+   "Ognuno scrive all’altro un messaggio breve e affettuoso, senza farlo vedere.",
+   "Scambiatevi i biglietti e leggeteli, in silenzio oppure ad alta voce per Bianca.",
+   "Conservateli in un posto speciale, per esempio dentro un libro, con la data di oggi."],
+  duration:"5-10 minuti", materials:"Due foglietti e una penna",
+  closing:"Le parole d’amore non si perdono: si conservano." },
+
+{ n:6, title:"La visita di San Nicola", art:"nicola", star:"Stellina della Gentilezza nascosta", special:"Giornata speciale",
+  story:[
+   "Quella notte una figura avvolta in un mantello rosso attraversò in silenzio il villaggio innevato. Era San Nicola, e lasciò sulla porta del laboratorio un messaggio scritto con inchiostro dorato:",
+   "«La gentilezza più bella è quella che non chiede niente in cambio.» Accanto al biglietto c’era una stellina di carta… ma Fiocco, per proteggerla, l’aveva nascosta così bene da non ricordare più dove!"],
+  summary:"Raccontate a Bianca la storia di San Nicola e organizzate una caccia alla stellina di carta.",
+  readAloud:"Tanto tempo fa, in una città vicino al mare, viveva un uomo buono di nome Nicola. Aveva un cuore grande, e quando sapeva che qualcuno era in difficoltà lo aiutava in segreto. Una notte, si racconta, lasciò cadere dalla finestra di una casa povera tre sacchetti d’oro, e il mattino dopo nessuno sapeva chi fosse stato. Da allora, ogni anno, San Nicola ci ricorda che la gentilezza più bella è quella fatta con il cuore, senza chiedere niente in cambio.",
+  steps:[
+   "Leggete a Bianca la breve storia di San Nicola qui sotto, con voce calma.",
+   "Un adulto ritaglia o disegna una stella di carta grande, almeno quanto una mano aperta.",
+   "Un genitore la nasconde in una stanza, in un punto visibile e sicuro.",
+   "L’altro la cerca tenendo Bianca in braccio e raccontandole cosa sta facendo.",
+   "Quando la trovate, mostratela a Bianca. La stella di carta resta sempre nelle mani di un adulto."],
+  duration:"10-15 minuti", materials:"Un foglio di carta e le forbici, usate solo dagli adulti. Nessun acquisto richiesto.",
+  closing:"San Nicola è passato, e ha lasciato dietro di sé una scia di gentilezza." },
+
+{ n:7, title:"Il ballo degli elfi", art:"elfo", star:"Stellina della Danza",
+  story:[
+   "Al Polo Nord gli elfi volevano festeggiare le stelline ritrovate, ma avevano un problema: nessuno ricordava più come si balla. Fiocco provò un passo nuovo e inciampò nei suoi stessi stivali.",
+   "«Chiediamo a una famiglia della Terra di insegnarci!» propose Lumi. E tutti gli elfi si sedettero in cerchio, pronti a guardare."],
+  summary:"Un piccolo ballo tutti insieme, con Bianca al sicuro.",
+  steps:[
+   "Scegliete una canzone natalizia allegra e tenete il volume moderato.",
+   "Bianca può stare in braccio, con testa e schiena ben sostenute, oppure sdraiata al sicuro mentre vi guarda.",
+   "Dondolatevi, girate piano, battete i piedi a tempo. Con Bianca in braccio niente salti, scosse o giravolte veloci.",
+   "A turno inventate un passo: gli altri lo copiano.",
+   "Chiudete con un inchino alla capitana."],
+  duration:"5-10 minuti", materials:"Una canzone dal telefono",
+  closing:"Gli elfi applaudono: il villaggio non ballava così da secoli!" },
+
+{ n:8, title:"Accendiamo il Natale", art:"albero", star:"Stellina dell’Albero", special:"Giornata speciale",
+  story:[
+   "Mentre gli abeti del bosco si coprivano di neve, Lumi notò un luccichio diverso dagli altri: una stellina si era nascosta tra i rami dell’albero, dove si stava proprio comoda.",
+   "«Tornerà a casa solo quando l’albero sarà acceso» disse Fiocco, con l’aria di chi la sa lunga. Per una volta, aveva ragione."],
+  summary:"Decorate insieme l’albero e scegliete un addobbo dedicato a Bianca.",
+  steps:[
+   "Tirate fuori gli addobbi che avete già in casa.",
+   "Decorate l’albero insieme, raccontando a Bianca i colori e le forme.",
+   "Scegliete un addobbo speciale dedicato a Bianca e appendetelo in alto, in un punto ben visibile ma fuori dalla sua portata.",
+   "Bianca guarda da una posizione sicura, lontana dall’albero.",
+   "Accendete le luci con un conto alla rovescia tutti insieme."],
+  safety:"Tenete fuori dalla portata di Bianca ganci, palline di vetro, fili elettrici e decorazioni piccole.",
+  duration:"15-20 minuti", materials:"Gli addobbi che avete già. Non acquistate decorazioni.",
+  closing:"L’albero è acceso, e una stellina è tornata a casa." },
+
+{ n:9, title:"Il concerto di casa", art:"concerto", star:"Stellina del Ritmo",
+  story:[
+   "Quella sera le luci del villaggio tremolavano, stanche. «Hanno bisogno di energia» disse Lumi preoccupata.",
+   "Fiocco si arrampicò su una sedia e annunciò: «Serve un’orchestra!» Poi si accorse che al Polo Nord tutti gli strumenti erano chiusi a chiave… e che la chiave l’aveva persa lui."],
+  summary:"Un’orchestra familiare con voce, mani e suoni delicati.",
+  steps:[
+   "Ognuno sceglie il suo strumento: la voce, il battito delle mani, i piedi, lo schiocco delle dita, un picchiettare leggero su un tavolo o su una scatola di cartone.",
+   "Un genitore fa il direttore e dà il tempo.",
+   "Suonate un ritmo semplice accompagnando un canto di Natale.",
+   "Bianca è il pubblico d’onore: se agita le braccia o batte le manine, fa parte dell’orchestra.",
+   "Tenete i suoni morbidi e lontani dalle sue orecchie."],
+  duration:"5-10 minuti", materials:"Nessuno",
+  closing:"Le luci del villaggio hanno ripreso a brillare, a tempo di musica." },
+
+{ n:10, title:"Il ritratto di famiglia", art:"ritratto", star:"Stellina del Ritratto",
+  story:[
+   "«Ogni sera racconto a Babbo Natale di voi» confessò Lumi, «ma lui vorrebbe tanto sapere che aspetto avete.»",
+   "Fiocco propose di fare lui il ritratto, ma disegnò tre patate con il cappello. Era chiaro: serviva l’aiuto degli artisti di casa."],
+  summary:"Un piccolo ritratto simbolico della famiglia, disegnato a quattro mani.",
+  steps:[
+   "Prendete carta e penna.",
+   "Disegnate a quattro mani: per esempio uno fa i visi, l’altro il resto.",
+   "Ognuno aggiunge un piccolo simbolo che rappresenta un membro della famiglia.",
+   "Mostrate il disegno a Bianca e raccontatele chi è chi.",
+   "Firmatelo, scrivete la data e conservatelo. Se volete, fotografatelo per l’album."],
+  safety:"Tenete penne e matite lontane dalle manine di Bianca.",
+  duration:"5-10 minuti", materials:"Carta e penna già presenti in casa",
+  closing:"Babbo Natale ha appeso il vostro ritratto proprio sopra il camino." },
+
+{ n:11, title:"La caccia alla stella", art:"caccia", star:"Stellina del Gioco",
+  story:[
+   "Fiocco correva per il villaggio con la lanterna in mano: aveva perso una stellina, di nuovo! «Era qui un attimo fa» ripeteva, guardando sotto i cappelli degli altri elfi.",
+   "Lumi sospirò, poi sorrise: «Per fortuna conosco una squadra bravissima a cercare.»"],
+  summary:"Andrea nasconde una stella di carta, Beatrice la cerca.",
+  steps:[
+   "Andrea ritaglia o disegna una stella di carta.",
+   "Beatrice esce dalla stanza, oppure chiude gli occhi, mentre Andrea la nasconde.",
+   "Beatrice cerca, e Andrea la guida con «acqua… fuochino… fuoco!».",
+   "Se vi va, scambiatevi i ruoli.",
+   "Bianca segue tutto in braccio o da un posto sicuro. La stella resta agli adulti."],
+  duration:"5-10 minuti", materials:"Un foglio di carta",
+  closing:"Fiocco ha promesso di non perderla più. Lumi non ci crede tanto." },
+
+{ n:12, title:"Il libro delle coccole", art:"libro", star:"Stellina della Fiaba",
+  story:[
+   "Nella biblioteca del Polo Nord c’è uno scaffale speciale, dove Babbo Natale conserva le storie dei bambini di tutto il mondo.",
+   "Una sera Lumi si accorse che mancava un libro: quello di Bianca. «Lo scriveranno mamma e papà» disse, «e sarà il più bello di tutto lo scaffale.»"],
+  summary:"Inventate una fiaba in cui Bianca è la protagonista.",
+  steps:[
+   "Sedetevi vicini, con Bianca in braccio.",
+   "Uno di voi comincia: «C’era una volta una bambina di nome Bianca…».",
+   "A turno aggiungete una frase. Gli ingredienti: Bianca protagonista, mamma e papà aiutanti, un luogo magico e Lumi.",
+   "Chiudete la fiaba con una coccola.",
+   "Se volete, annotatela nel diario dei ricordi."],
+  duration:"5-10 minuti", materials:"Nessuno",
+  closing:"Lo scaffale del Polo Nord ha finalmente il suo libro più prezioso." },
+
+{ n:13, title:"Il giorno speciale di Bianca", art:"battesimo", star:"Stellina del Battesimo", special:"Giornata speciale: Battesimo",
+  story:[
+   "Quella mattina Lumi si svegliò prima di tutti e restò a lungo in silenzio, a guardare.",
+   "Aveva scoperto una cosa che nessuno al Polo Nord le aveva mai insegnato: esistono giornate in cui l’amore di una famiglia brilla più di tutte le stelle del cielo. Oggi era una di quelle. E per oggi, decise, la missione non avrebbe chiesto nulla di faticoso: si sarebbe semplicemente vissuta."],
+  summary:"Un momento tutto per Bianca nel giorno del suo battesimo.",
+  steps:[
+   "Scegliete voi il momento più tranquillo della giornata: anche un minuto va benissimo.",
+   "Scattate una fotografia ricordo di voi tre. Va bene anche una delle foto già fatte durante la giornata.",
+   "Formulate insieme un augurio per il futuro di Bianca, anche solo una frase.",
+   "Se volete, scrivetelo nel diario dei ricordi, per rileggerlo un giorno insieme a lei."],
+  note:"Oggi è già una giornata piena di appuntamenti: questa missione non deve diventare un impegno in più. Potete completarla anche a fine giornata.",
+  duration:"Flessibile, 5-15 minuti", materials:"Nessuno",
+  closing:"Oggi la stellina più luminosa non è nel cielo: è in braccio a voi." },
+
+{ n:14, title:"Sette mesi di meraviglia", art:"mesi", star:"Stellina dei Sette Mesi", special:"Giornata speciale: settimo mesiversario",
+  story:[
+   "Lumi stava contando le stelline sul quaderno, quando Fiocco entrò saltellando con un calendario in mano: «Lumi! Lo sai che giorno è oggi? Bianca compie sette mesi!»",
+   "Sette mesi di sorrisi, di scoperte, di notti e di coccole. Lumi si illuminò così forte che per un attimo fece giorno in tutto il villaggio. «Allora dobbiamo festeggiare» disse. «E una festa così merita le fotografie più belle.»"],
+  summary:"Il consueto servizio fotografico del mesiversario.",
+  steps:[
+   "Preparate uno spazio fotografico semplice con quello che avete già in casa.",
+   "Scattate alcune fotografie di Bianca.",
+   "Fate almeno una fotografia insieme ad Andrea e Beatrice.",
+   "Scegliete la fotografia più bella.",
+   "Conservate lo scatto nell’album del Natale."],
+  duration:"10-20 minuti", materials:"Quello che avete già in casa. Non acquistate vestiti, decorazioni o accessori fotografici.",
+  closing:"Sette mesi di meraviglia, e tutta una vita di luce davanti." },
+
+{ n:15, title:"La sfida di mamma e papà", art:"elfo", star:"Stellina delle Espressioni",
+  story:[
+   "Fiocco era convinto di essere il miglior imitatore del Polo Nord. Imitava le renne, il vento, perfino il russare di Babbo Natale.",
+   "«Scommetto che nessuno sa imitare le espressioni meglio di me!» Lumi sorrise: non aveva ancora visto all’opera Andrea e Beatrice."],
+  summary:"Andrea e Beatrice imitano le espressioni di Bianca. Lei è la giudice.",
+  steps:[
+   "Osservate Bianca e scegliete le sue espressioni più tipiche: lo sbadiglio, la sorpresa, il broncio, la risata.",
+   "A turno, imitatene una.",
+   "Bianca è la giudice ufficiale: chi la fa ridere o reagire conquista il punto.",
+   "Fate tre round e proclamate il vincitore.",
+   "Se Bianca preferisce riposare, la gara si rimanda."],
+  duration:"5-10 minuti", materials:"Nessuno",
+  closing:"Fiocco ha dovuto ammetterlo: in questa casa ci sono imitatori migliori di lui." },
+
+{ n:16, title:"La stella della gentilezza", art:"cuore", star:"Stellina della Gentilezza",
+  story:[
+   "Al Polo Nord c’è una stella che si accende in un modo tutto suo: ogni volta che qualcuno compie un gesto gentile, si illumina un po’ di più.",
+   "«Le parole belle sono gesti gentili» spiegò Lumi. «Anche quelle che diamo per scontate. Soprattutto quelle.»"],
+  summary:"Andrea e Beatrice si dicono una cosa bella che apprezzano l’uno dell’altra.",
+  steps:[
+   "Sedetevi uno di fronte all’altra, con Bianca vicino.",
+   "Andrea dice a Beatrice una cosa che apprezza di lei.",
+   "Beatrice dice ad Andrea una cosa che apprezza di lui.",
+   "Insieme, dite una cosa bella anche a Bianca.",
+   "Chiudete con un abbraccio di squadra."],
+  duration:"5 minuti", materials:"Nessuno",
+  closing:"La stella della gentilezza non è mai stata così luminosa." },
+
+{ n:17, title:"La voce della famiglia", art:"voce", star:"Stellina della Voce",
+  story:[
+   "Nello studio di Babbo Natale c’è un cassetto che nessuno apre mai: è il cassetto delle voci. Lì dentro sono conservate le voci di tutte le famiglie che hanno aiutato il villaggio.",
+   "«Ci manca la vostra» disse Lumi. «Babbo Natale dice che una voce che vuole bene si riconosce anche dopo cent’anni.»"],
+  summary:"Registrate un messaggio vocale dedicato a Bianca.",
+  steps:[
+   "Aprite l’app Memo Vocali dell’iPhone.",
+   "Andrea e Beatrice registrano un saluto a Bianca e un pensiero per il suo futuro.",
+   "Basta poco: uno o due minuti sono perfetti.",
+   "Date un nome alla registrazione, per esempio “Per Bianca – Natale 2026”.",
+   "Conservatela anche in un posto sicuro, come il vostro archivio di foto e video."],
+  duration:"5-10 minuti", materials:"Lo smartphone",
+  closing:"Il cassetto delle voci ha un tesoro nuovo." },
+
+{ n:18, title:"Il piccolo direttore d’orchestra", art:"musica", star:"Stellina della Direttrice",
+  story:[
+   "Lumi aveva notato che, ogni volta che qualcuno cantava, le manine di Bianca si muovevano nell’aria come quelle di un direttore d’orchestra.",
+   "«Ha un talento speciale» bisbigliò a Fiocco. «Stasera sarà lei a guidare la musica.»"],
+  summary:"Cantate una melodia natalizia lasciando che Bianca “diriga”.",
+  steps:[
+   "Scegliete una melodia natalizia che conoscete bene.",
+   "Cantatela con voce morbida, vicino a Bianca.",
+   "Osservate come reagisce: se muove le braccia, seguite il suo “tempo”, rallentando o accelerando.",
+   "Lasciate che sia lei a guidare la musica.",
+   "Finale con un applauso dolce per la direttrice."],
+  duration:"5-10 minuti", materials:"Nessuno",
+  closing:"L’orchestra del Polo Nord ha una nuova direttrice." },
+
+{ n:19, title:"Il ricordo più bello", art:"ricordo", star:"Stellina della Memoria",
+  story:[
+   "Fiocco era curioso come solo gli elfi sanno esserlo. «Qual è il ricordo più bello della vostra famiglia?» chiese, sedendosi a gambe incrociate.",
+   "Lumi gli fece segno di stare zitto e di ascoltare bene: certe storie si raccontano una volta sola, ma restano per sempre."],
+  summary:"Raccontate a Bianca un momento speciale dei suoi primi mesi.",
+  steps:[
+   "Scegliete un momento speciale dei primi mesi di Bianca: il primo incontro, il primo sorriso, la prima notte a casa.",
+   "Raccontatelo a Bianca come se fosse una fiaba.",
+   "Aggiungete i dettagli che ricordate: dove eravate, cosa avete provato.",
+   "Se volete, annotatelo nel diario dei ricordi."],
+  duration:"5-10 minuti", materials:"Nessuno",
+  closing:"Fiocco si è commosso. E ha fatto finta di avere la neve negli occhi." },
+
+{ n:20, title:"La letterina segreta", art:"lettera", star:"Stellina del Futuro",
+  story:[
+   "Nel fondo di un vecchio baule Lumi trovò una busta sigillata con un nastro dorato. Sopra c’era scritto: «Da aprire quando sarai grande».",
+   "«Certe lettere viaggiano nel tempo» spiegò a Fiocco. «Si scrivono oggi e si leggono tra tanti anni. E quando si aprono, fanno sempre un po’ di magia.»"],
+  summary:"Scrivete insieme una lettera per la Bianca di domani.",
+  steps:[
+   "Prendete un foglio e una penna.",
+   "Scrivete insieme cosa provate oggi, com’è Bianca in questi giorni e cosa sognate per lei.",
+   "Chiudete la lettera in una busta, o piegatela con cura.",
+   "Scriveteci sopra: “Per Bianca, da aprire quando sarai grande” e la data.",
+   "Conservatela tra le cose importanti."],
+  duration:"5-10 minuti", materials:"Un foglio, una penna e una busta, oppure un foglio piegato",
+  closing:"Questa lettera aspetterà Bianca, paziente, per tutti gli anni che servono." },
+
+{ n:21, title:"La magia delle ombre", art:"ombre", star:"Stellina delle Ombre",
+  story:[
+   "Nel bosco incantato, quando la luna è alta, le ombre degli abeti si allungano sulla neve e sembrano raccontare storie: un coniglio che corre, un gufo che vola, una renna che sbadiglia.",
+   "«Anche le vostre mani sanno raccontare» disse Lumi. «Basta un po’ di luce.»"],
+  summary:"Ombre cinesi con le mani e una piccola storia per Bianca.",
+  steps:[
+   "Abbassate le luci e accendete la torcia del telefono, puntandola verso una parete chiara.",
+   "Create con le mani qualche ombra: un coniglio, un uccellino, un lupo.",
+   "Inventate una piccola storia in cui le ombre incontrano Lumi.",
+   "Bianca guarda in braccio o da un posto comodo."],
+  safety:"Usate solo la torcia del telefono, niente candele, e non puntate mai la luce verso gli occhi di Bianca.",
+  duration:"5-10 minuti", materials:"La torcia dello smartphone",
+  closing:"Nel bosco incantato, stanotte, le ombre raccontano la vostra storia." },
+
+{ n:22, title:"Il desiderio di Natale", art:"desiderio", star:"Stellina dei Desideri",
+  story:[
+   "Mancavano due giorni al Natale, e Babbo Natale scrisse un biglietto a Lumi con la sua calligrafia tutta riccioli:",
+   "«Cara Lumi, prima del gran finale vorrei conoscere i desideri della famiglia che ci ha aiutato. Non quelli da mettere sotto l’albero: quelli da portare nel cuore.»"],
+  summary:"Andrea e Beatrice esprimono un desiderio per la famiglia e per Bianca.",
+  steps:[
+   "Abbassate un po’ le luci e mettetevi vicini.",
+   "Ognuno pensa a un desiderio per il futuro della famiglia e uno per Bianca.",
+   "Diteli ad alta voce, guardando Bianca.",
+   "Se volete, scriveteli nel diario dei ricordi: Babbo Natale li legge sempre."],
+  duration:"5-10 minuti", materials:"Nessuno",
+  closing:"I vostri desideri stanno già volando verso il Polo Nord." },
+
+{ n:23, title:"La vigilia delle stelle", art:"vigilia", star:"Stellina della Vigilia",
+  story:[
+   "Al Polo Nord tutti avevano il naso all’insù: una dopo l’altra, le stelline stavano tornando al loro posto. Il cielo era quasi completo.",
+   "«Ne manca solo una» disse Lumi emozionata. «Domani è il grande giorno. Ma stasera guardiamo indietro, a tutta la strada che abbiamo fatto insieme.»"],
+  summary:"Rivedete le stelline conquistate e preparatevi al gran finale.",
+  steps:[
+   "Aprite la pagina delle stelline e contatele insieme.",
+   "Riguardate qualche fotografia del percorso, dall’album o dal telefono.",
+   "Ognuno racconta la sua giornata preferita.",
+   "Decidete insieme quando vivrete il gran finale di domani."],
+  duration:"5-10 minuti", materials:"Nessuno", links:true,
+  closing:"Il cielo è quasi pieno. Domani, l’ultima stellina." },
+
+{ n:24, title:"Il miracolo di Natale", art:"finale", star:"Stellina del Natale", special:"Gran finale",
+  story:[
+   "E poi, a mezzanotte, accadde. L’ultima stellina tornò al suo posto e il villaggio del Polo Nord si accese tutto insieme: le finestre, gli abeti, la grande insegna del laboratorio. Gli elfi ballavano, Fiocco piangeva di gioia e fingeva di starnutire.",
+   "Babbo Natale uscì sulla soglia, guardò il cielo e sorrise. Poi prese carta e penna, perché aveva una lettera molto importante da scrivere."],
+  summary:"Raccogliete tutte le stelline, leggete la lettera di Babbo Natale e festeggiate.",
+  steps:[
+   "Raccogliete simbolicamente tutte le stelline: aprite la pagina delle stelline e guardatele brillare.",
+   "Riguardate le fotografie del percorso.",
+   "Leggete ad alta voce la lettera finale di Babbo Natale, qui sotto.",
+   "Fate una fotografia tutti e tre.",
+   "Concludete con un lungo momento di coccole."],
+  duration:"15-20 minuti", materials:"Nessuno", links:true, letter:true,
+  closing:"Il Natale è tornato a brillare. Grazie, squadra." }
+];
+
+const FINAL_LETTER = {
+  open:"Carissimi Bianca, Andrea e Beatrice,",
+  body:[
+   "vi scrivo dal mio villaggio, che stanotte brilla come non brillava da tanto tempo. Tutte e ventiquattro le stelline sono tornate al loro posto, e ognuna porta con sé qualcosa di vostro: un sorriso, una canzone, una carezza, una parola gentile.",
+   "Lumi mi ha raccontato tutto. Mi ha parlato di una squadra con la capitana più piccola e coraggiosa del mondo, di un papà capace di far ridere anche le renne e di una mamma dalla voce più dolce di una ninna nanna. Mi ha parlato di balli in salotto, di ombre sul muro e di lettere da aprire tra tanti anni.",
+   "Cara Bianca, quest’anno hai vissuto il tuo primo Natale. Forse non ricorderai queste giornate, ma loro ricorderanno te: sono custodite nelle fotografie, nelle lettere e nel cuore di mamma e papà. E un giorno, quando le rileggerai, saprai quanto sei stata amata fin dal primo momento.",
+   "Cari Andrea e Beatrice, in ventiquattro giorni avete costruito qualcosa che nessun laboratorio di elfi saprebbe fabbricare. Il regalo più bello di questo Natale non lo avete trovato sotto l’albero: lo avete vissuto ogni giorno, insieme.",
+   "Grazie per aver riacceso il mio Natale."],
+  sign:"Con tutto il mio affetto,\nBabbo Natale",
+  ps:"P.S. Lumi mi ha chiesto il permesso di restare ancora un po’ con voi. Gliel’ho dato. Da stasera, guardate bene la stella più vicina alla vostra finestra."
+};
+
+/* =====================================================================
+   Date e fuso orario (Europe/Rome)
+   ===================================================================== */
+const START_UTC = Date.UTC(2026,10,30,23,0,0); // 1 dicembre 2026, 00:00 ora italiana (CET = UTC+1)
+const MONTHS = ["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
+const WEEKDAYS = ["domenica","lunedì","martedì","mercoledì","giovedì","venerdì","sabato"];
+
+function romeNow(){
+  const d = new Date();
+  try{
+    const f = new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+    const p = {}; f.formatToParts(d).forEach(x=>{p[x.type]=x.value});
+    const y=+p.year, m=+p.month, day=+p.day, h=+p.hour;
+    const wd = new Date(Date.UTC(y,m-1,day)).getUTCDay();
+    return {y,m,d:day,h,wd};
+  }catch(e){
+    // ripiego: ora italiana invernale (UTC+1), valida per tutto dicembre
+    const t = new Date(d.getTime()+3600000);
+    return {y:t.getUTCFullYear(),m:t.getUTCMonth()+1,d:t.getUTCDate(),h:t.getUTCHours(),wd:t.getUTCDay()};
+  }
+}
+function realUnlocked(){
+  const r = romeNow();
+  if(r.y<2026 || (r.y===2026 && r.m<12)) return 0;
+  if(r.y===2026 && r.m===12) return Math.min(r.d,24);
+  return 24;
+}
+
+/* =====================================================================
+   Stato e salvataggio
+   ===================================================================== */
+const LS_KEY = "natale-bianca-2026-v1";
+const PREF_KEY = "natale-bianca-2026-prefs";
+function emptyState(){ return {v:1, completed:{}, notes:{}, team:null}; }
+let state = emptyState();
+let prefs = {sound:true, music:false};
+let preview = {on:false, sim:"all", state:null};
+let ui = {view:"home", day:null, phase:"intro", checks:{}};
+let cloud = {ref:null, status:"local", busy:false, pending:false, timer:null};
+
+function safeParse(s){ try{ return JSON.parse(s); }catch(e){ return null; } }
+function loadLocal(){
+  try{
+    const s = safeParse(localStorage.getItem(LS_KEY));
+    if(s && typeof s==="object") state = normalize(s);
+    const p = safeParse(localStorage.getItem(PREF_KEY));
+    if(p && typeof p==="object") prefs = Object.assign(prefs,{sound:!!p.sound, music:false});
+  }catch(e){ /* archiviazione non disponibile */ }
+}
+function normalize(s){
+  const out = emptyState();
+  if(s.completed && typeof s.completed==="object"){
+    for(const k in s.completed){ const n=+k; if(n>=1 && n<=24 && s.completed[k]) out.completed[n]=String(s.completed[k]); }
+  }
+  if(s.notes && typeof s.notes==="object"){
+    for(const k in s.notes){ const n=+k, v=s.notes[k]; if(n>=1&&n<=24&&v&&typeof v.text==="string") out.notes[n]={text:v.text.slice(0,5000),t:+v.t||0}; }
+  }
+  if(s.team && typeof s.team.name==="string") out.team={name:s.team.name.slice(0,60),t:+s.team.t||0};
+  return out;
+}
+function merge(a,b){
+  const out = normalize(a); const o = normalize(b);
+  for(const k in o.completed){ if(!out.completed[k] || o.completed[k]<out.completed[k]) out.completed[k]=o.completed[k]; }
+  for(const k in o.notes){ if(!out.notes[k] || o.notes[k].t>out.notes[k].t) out.notes[k]=o.notes[k]; }
+  if(o.team && (!out.team || o.team.t>out.team.t)) out.team=o.team;
+  return out;
+}
+function S(){ return preview.on ? preview.state : state; }
+function persist(){
+  if(preview.on) return;
+  try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }
+  catch(e){ toast("Non riesco a salvare su questo dispositivo. Esporta un backup dalle impostazioni."); }
+  scheduleCloud();
+}
+function savePrefs(){ try{ localStorage.setItem(PREF_KEY, JSON.stringify({sound:prefs.sound})); }catch(e){} }
+
+/* Sincronizzazione privata con l'account Claude (se disponibile) */
+function withTimeout(p,ms){ return Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),ms))]); }
+async function initCloud(){
+  try{
+    if(!window.claude || typeof window.claude.use!=="function") return;
+    const db = await window.claude.use("db"); if(!db) return;
+    const user = await window.claude.use("user"); if(!user) return;
+    const uid = await user.id(); if(!uid) return;
+    const ref = db.doc("data/users/"+uid+"/natale");
+    const snap = await withTimeout(ref.get(),10000);
+    if(snap && snap.exists){
+      const d = snap.data(); const remote = d && typeof d.json==="string" ? safeParse(d.json) : null;
+      if(remote){ state = merge(state, remote); try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
+    }
+    cloud.ref = ref; cloud.status = "cloud";
+    pushCloud();
+    render();
+  }catch(e){ cloud.status = "local"; }
+}
+function scheduleCloud(){ if(!cloud.ref) return; clearTimeout(cloud.timer); cloud.timer=setTimeout(pushCloud,700); }
+async function pushCloud(){
+  if(!cloud.ref) return;
+  if(cloud.busy){ cloud.pending=true; return; }
+  cloud.busy=true;
+  try{ await cloud.ref.set({json:JSON.stringify(state), updatedAt:Date.now()}); cloud.status="cloud"; }
+  catch(e){ cloud.status="error"; }
+  cloud.busy=false;
+  if(cloud.pending){ cloud.pending=false; pushCloud(); }
+}
+
+/* Foto: IndexedDB locale (solo su questo dispositivo) */
+const IDB = {db:null, ok:true};
+function idbOpen(){
+  return new Promise((res)=>{
+    if(IDB.db) return res(IDB.db);
+    try{
+      const rq = indexedDB.open("natale-bianca-foto",1);
+      rq.onupgradeneeded = ()=>{ const db=rq.result; if(!db.objectStoreNames.contains("photos")){ const st=db.createObjectStore("photos",{keyPath:"id"}); st.createIndex("day","day"); } };
+      rq.onsuccess = ()=>{ IDB.db=rq.result; res(IDB.db); };
+      rq.onerror = ()=>{ IDB.ok=false; res(null); };
+    }catch(e){ IDB.ok=false; res(null); }
+  });
+}
+async function idbAll(){
+  const db = await idbOpen(); if(!db) return [];
+  return new Promise((res)=>{ try{ const rq=db.transaction("photos").objectStore("photos").getAll(); rq.onsuccess=()=>res(rq.result||[]); rq.onerror=()=>res([]);}catch(e){res([]);} });
+}
+async function idbPut(rec){
+  const db = await idbOpen(); if(!db) throw new Error("idb");
+  return new Promise((res,rej)=>{ try{ const tx=db.transaction("photos","readwrite"); tx.objectStore("photos").put(rec); tx.oncomplete=()=>res(); tx.onerror=()=>rej(tx.error);}catch(e){rej(e);} });
+}
+async function idbDel(id){
+  const db = await idbOpen(); if(!db) return;
+  return new Promise((res)=>{ try{ const tx=db.transaction("photos","readwrite"); tx.objectStore("photos").delete(id); tx.oncomplete=()=>res(); tx.onerror=()=>res();}catch(e){res();} });
+}
+let photoCache = [];
+const urlCache = new Map();
+async function refreshPhotos(){ photoCache = (await idbAll()).sort((a,b)=>a.t-b.t); }
+function photoURL(p){
+  if(urlCache.has(p.id)) return urlCache.get(p.id);
+  let u = "";
+  try{ u = p.blob instanceof Blob ? URL.createObjectURL(p.blob) : (typeof p.data==="string" && p.data.startsWith("data:image/") ? p.data : ""); }catch(e){}
+  urlCache.set(p.id,u); return u;
+}
+function resizeImage(file){
+  return new Promise((res,rej)=>{
+    const url = URL.createObjectURL(file); const img = new Image();
+    img.onload = ()=>{
+      try{
+        const max=1600; let w=img.naturalWidth, h=img.naturalHeight; const r=Math.min(1,max/Math.max(w,h)); w=Math.round(w*r); h=Math.round(h*r);
+        const c=document.createElement("canvas"); c.width=w; c.height=h; c.getContext("2d").drawImage(img,0,0,w,h);
+        URL.revokeObjectURL(url);
+        c.toBlob(b=> b?res(b):rej(new Error("blob")),"image/jpeg",0.85);
+      }catch(e){ rej(e); }
+    };
+    img.onerror = ()=>{ URL.revokeObjectURL(url); rej(new Error("img")); };
+    img.src = url;
+  });
+}
+async function addPhotos(files, day){
+  if(!files || !files.length) return;
+  if(preview.on){ toast("In anteprima le foto non vengono salvate."); return; }
+  let n=0;
+  for(const f of files){
+    if(!f.type || !f.type.startsWith("image/")) continue;
+    try{ const blob = await resizeImage(f); await idbPut({id:"p"+Date.now().toString(36)+Math.random().toString(36).slice(2,7), day:+day||0, t:Date.now(), blob}); n++; }
+    catch(e){ toast("Non riesco a salvare questa foto su questo dispositivo."); }
+  }
+  await refreshPhotos();
+  if(n) toast(n===1?"Foto aggiunta all’album.":n+" foto aggiunte all’album.");
+  render();
+}
+
+/* =====================================================================
+   Audio: chime magico e carillon (Web Audio, nessun file esterno)
+   ===================================================================== */
+let actx = null, musicTimer = null, musicGain = null;
+function audio(){
+  if(!actx){ try{ actx = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ actx=null; } }
+  if(actx && actx.state==="suspended") actx.resume().catch(()=>{});
+  return actx;
+}
+function bell(ctx, dest, freq, t, dur, vol){
+  const o=ctx.createOscillator(), o2=ctx.createOscillator(), g=ctx.createGain();
+  o.type="sine"; o.frequency.value=freq; o2.type="triangle"; o2.frequency.value=freq*2;
+  const g2=ctx.createGain(); g2.gain.value=.18;
+  g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+0.015); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g); o2.connect(g2); g2.connect(g); g.connect(dest);
+  o.start(t); o2.start(t); o.stop(t+dur+.05); o2.stop(t+dur+.05);
+}
+function playChime(){
+  if(!prefs.sound) return;
+  const ctx = audio(); if(!ctx) return;
+  const t=ctx.currentTime+.05, m=ctx.createGain(); m.gain.value=.5; m.connect(ctx.destination);
+  [1046.5,1318.5,1568,2093,2637].forEach((f,i)=>bell(ctx,m,f,t+i*.11,1.6,.18));
+  [2093,2637,3136,2637,3520].forEach((f,i)=>bell(ctx,m,f,t+.75+i*.07,.9,.06));
+}
+const NOTE = {C4:261.63,D4:293.66,E4:329.63,F4:349.23,G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,F5:698.46};
+// “Astro del ciel” (Stille Nacht, F. X. Gruber, 1818 – pubblico dominio), in ottavi
+const MELODY = [["G4",3],["A4",1],["G4",2],["E4",6],["G4",3],["A4",1],["G4",2],["E4",6],["D5",4],["D5",2],["B4",6],["C5",4],["C5",2],["G4",6],
+ ["A4",4],["A4",2],["C5",3],["B4",1],["A4",2],["G4",3],["A4",1],["G4",2],["E4",6],["A4",4],["A4",2],["C5",3],["B4",1],["A4",2],["G4",3],["A4",1],["G4",2],["E4",6],
+ ["D5",4],["D5",2],["F5",3],["D5",1],["B4",2],["C5",6],["E5",6],["C5",3],["G4",1],["E4",2],["G4",3],["F4",1],["D4",2],["C4",12]];
+function startMusic(){
+  const ctx = audio(); if(!ctx){ prefs.music=false; toast("Questo dispositivo non supporta l’audio."); return; }
+  stopMusic();
+  musicGain = ctx.createGain(); musicGain.gain.value=.35; musicGain.connect(ctx.destination);
+  const eighth = .27;
+  const loop = ()=>{
+    if(!prefs.music) return;
+    let t = ctx.currentTime+.1, total=0;
+    MELODY.forEach(([n,d])=>{ bell(ctx,musicGain,NOTE[n]*2,t,Math.min(2.2,d*eighth+.9),.09); t+=d*eighth; total+=d*eighth; });
+    musicTimer = setTimeout(loop,(total+2.2)*1000);
+  };
+  loop();
+}
+function stopMusic(){ clearTimeout(musicTimer); musicTimer=null; if(musicGain){ try{ musicGain.gain.setTargetAtTime(0,actx.currentTime,.2); const g=musicGain; setTimeout(()=>{try{g.disconnect()}catch(e){}},800);}catch(e){} musicGain=null; } }
+
+/* =====================================================================
+   Illustrazioni (SVG generati)
+   ===================================================================== */
+function rnd(seed){ let s=Math.abs(Math.round(seed))%233280||1; return ()=>{ s=(s*9301+49297)%233280; return s/233280; }; }
+const f1=v=>(+v).toFixed(1);
+const BULBS=["#FFE9B8","#FFD27A","#FFF6DE","#F6B95E","#FFE9B8","#E9776C"];
+
+/* Abete realistico: palchi frastagliati, neve sui rami */
+function fir(x,y,s,o){
+  o=o||{}; const r=rnd(x*7+y*3+s*11); const tiers=o.tiers||5, col=o.color||"#13281E", H=s*2.7, top=y-H;
+  let body="", sn="";
+  for(let t=0;t<tiers;t++){
+    const ty=top+(t/tiers)*H*.86, by=top+((t+1)/tiers)*H+s*.05, hw=s*(.22+.8*(t+1)/tiers);
+    const pts=[`${f1(x)} ${f1(ty)}`], n=8;
+    for(let i=0;i<=n;i++){ const px=x+hw-(2*hw)*i/n; const py=by+(i%2? -s*(.1+r()*.08) : r()*s*.05); pts.push(`${f1(px)} ${f1(py)}`); }
+    body+=`<path d="M${pts.join(" L")}Z"/>`;
+    if(o.snow!==false){
+      const a=x-hw*.62, b=by-s*.12;
+      sn+=`<path d="M${f1(x)} ${f1(ty+.5)} L${f1(a)} ${f1(b)} Q${f1(x-hw*.4)} ${f1(b-s*.14)} ${f1(x-hw*.18)} ${f1(b-s*.06)} Q${f1(x-hw*.05)} ${f1(ty+(by-ty)*.45)} ${f1(x+hw*.12)} ${f1(ty+(by-ty)*.5)} Q${f1(x+hw*.05)} ${f1(ty+(by-ty)*.25)} ${f1(x)} ${f1(ty+.5)}Z"/>`;
+    }
+  }
+  return `<g><rect x="${f1(x-s*.07)}" y="${f1(y-s*.12)}" width="${f1(s*.14)}" height="${f1(s*.24)}" fill="#24190F"/><g fill="${col}">${body}</g>${o.snow!==false?`<g fill="#EEF4F1" opacity="${o.snowOp||.9}">${sn}</g>`:""}</g>`;
+}
+/* Filo di lucine tra due punti, con abbassamento centrale */
+function stringLights(x1,y1,x2,y2,sag,n,seed,size){
+  const r=rnd(seed), cx=(x1+x2)/2, cy=(y1+y2)/2+sag*2, sz=size||1.6; let halo="", bulb="";
+  for(let i=1;i<n;i++){
+    const t=i/n, px=(1-t)*(1-t)*x1+2*(1-t)*t*cx+t*t*x2, py=(1-t)*(1-t)*y1+2*(1-t)*t*cy+t*t*y2+sz*.8;
+    const c=BULBS[Math.floor(r()*BULBS.length)], d=(r()*3).toFixed(2);
+    halo+=`<circle cx="${f1(px)}" cy="${f1(py)}" r="${f1(sz*3.2)}" fill="${c}" opacity=".45"/>`;
+    bulb+=`<circle class="tl" style="animation-delay:${d}s" cx="${f1(px)}" cy="${f1(py)}" r="${f1(sz)}" fill="${c}"/>`;
+  }
+  return `<path d="M${f1(x1)} ${f1(y1)} Q${f1(cx)} ${f1(cy)} ${f1(x2)} ${f1(y2)}" stroke="#1A1410" stroke-width=".6" fill="none" opacity=".8"/><g filter="url(#blur3)">${halo}</g><g>${bulb}</g>`;
+}
+/* Lucine lungo una serie di punti (per alberi e forme) */
+function lightsOnPoints(pts,seed,size){
+  const r=rnd(seed), sz=size||1.5; let halo="", bulb="";
+  pts.forEach(([px,py])=>{ const c=BULBS[Math.floor(r()*BULBS.length)]; halo+=`<circle cx="${f1(px)}" cy="${f1(py)}" r="${f1(sz*3.2)}" fill="${c}" opacity=".45"/>`; bulb+=`<circle class="tl" style="animation-delay:${(r()*3).toFixed(2)}s" cx="${f1(px)}" cy="${f1(py)}" r="${f1(sz)}" fill="${c}"/>`; });
+  return `<g filter="url(#blur3)">${halo}</g><g>${bulb}</g>`;
+}
+function window_(x,y,w,h){
+  return `<rect x="${f1(x-w*.6)}" y="${f1(y-h*.5)}" width="${f1(w*2.2)}" height="${f1(h*2)}" fill="#FFC766" opacity=".35" filter="url(#blur6)"/>
+   <rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" fill="url(#pane)" stroke="#3B2A1E" stroke-width="1.2"/>
+   <path d="M${f1(x+w/2)} ${f1(y)} V${f1(y+h)} M${f1(x)} ${f1(y+h*.45)} H${f1(x+w)}" stroke="#3B2A1E" stroke-width="1"/>
+   <rect x="${f1(x-1.5)}" y="${f1(y+h-.5)}" width="${f1(w+3)}" height="2.2" rx="1" fill="#F4F8F6"/>`;
+}
+/* Casetta di montagna con tetto innevato, camino, fumo e lucine */
+function house(x,y,w,h,o){
+  o=o||{}; const wall=o.wall||"#7E2F33", roof=o.roof||"#2B1F1A", rh=h*.62, l=x-w*.14, rr=x+w*1.14, eave=y-h+3, ridge=y-h-rh, mid=x+w/2;
+  const roofY=px=>ridge+(Math.abs(px-mid)/(mid-l))*(eave-ridge);
+  const chx=x+w*.7, chw=w*.13, chy=roofY(chx+chw);
+  let s=`<g>
+   <ellipse cx="${f1(mid)}" cy="${f1(y+3)}" rx="${f1(w*.9)}" ry="5" fill="#FFC766" opacity=".25" filter="url(#blur6)"/>
+   <rect x="${f1(chx)}" y="${f1(chy-h*.42)}" width="${f1(chw)}" height="${f1(h*.5)}" fill="#4A3A33"/>
+   <rect x="${f1(chx-1.5)}" y="${f1(chy-h*.46)}" width="${f1(chw+3)}" height="3.5" rx="1.5" fill="#F4F8F6"/>
+   <g class="smoke" fill="#DCE5E1" opacity=".35" filter="url(#blur3)"><circle cx="${f1(chx+chw/2)}" cy="${f1(chy-h*.6)}" r="3.5"/><circle cx="${f1(chx+chw/2+4)}" cy="${f1(chy-h*.85)}" r="4.5"/><circle cx="${f1(chx+chw/2+9)}" cy="${f1(chy-h*1.15)}" r="5.5"/></g>
+   <path d="M${f1(x)} ${f1(y)} V${f1(y-h)} L${f1(mid)} ${f1(ridge+4)} L${f1(x+w)} ${f1(y-h)} V${f1(y)}Z" fill="${wall}"/>
+   <path d="M${f1(mid)} ${f1(ridge+4)} L${f1(x+w)} ${f1(y-h)} V${f1(y)} H${f1(mid)}Z" fill="#000" opacity=".16"/>
+   <path d="M${f1(x)} ${f1(y-h*.08)} H${f1(x+w)}" stroke="#000" stroke-opacity=".15" stroke-width="2"/>
+   <path d="M${f1(l)} ${f1(eave)} L${f1(mid)} ${f1(ridge)} L${f1(rr)} ${f1(eave)} L${f1(rr-3)} ${f1(eave+5)} L${f1(mid)} ${f1(ridge+6)} L${f1(l+3)} ${f1(eave+5)}Z" fill="${roof}"/>
+   <path d="M${f1(l-2)} ${f1(eave-.5)} L${f1(mid)} ${f1(ridge-4)} L${f1(rr+2)} ${f1(eave-.5)} Q${f1(rr)} ${f1(eave+4)} ${f1(rr-5)} ${f1(eave+2)} Q${f1(rr-9)} ${f1(eave+5)} ${f1(rr-12)} ${f1(eave+1)} L${f1(mid)} ${f1(ridge+1.5)} L${f1(l+12)} ${f1(eave+1)} Q${f1(l+8)} ${f1(eave+5)} ${f1(l+4)} ${f1(eave+2)} Q${f1(l)} ${f1(eave+4)} ${f1(l-2)} ${f1(eave-.5)}Z" fill="url(#snowG)"/>`;
+  const ww=w*.2, wh=h*.3;
+  s+=window_(x+w*.12,y-h*.72,ww,wh)+window_(x+w*.68,y-h*.72,ww,wh);
+  s+=`<circle cx="${f1(mid)}" cy="${f1(y-h-rh*.25)}" r="${f1(w*.07)}" fill="url(#pane)" stroke="#3B2A1E" stroke-width="1"/>`;
+  const dw=w*.2, dx=mid-dw/2;
+  s+=`<path d="M${f1(dx)} ${f1(y)} V${f1(y-h*.32)} Q${f1(mid)} ${f1(y-h*.46)} ${f1(dx+dw)} ${f1(y-h*.32)} V${f1(y)}Z" fill="#3A2618"/>
+   <circle cx="${f1(mid)}" cy="${f1(y-h*.3)}" r="${f1(dw*.32)}" fill="none" stroke="#2F5A3F" stroke-width="2.2"/><circle cx="${f1(mid)}" cy="${f1(y-h*.3+dw*.32)}" r="1.1" fill="#B23A3A"/>
+   <circle cx="${f1(dx+dw+4)}" cy="${f1(y-h*.36)}" r="6" fill="#FFC766" opacity=".55" filter="url(#blur3)"/><rect x="${f1(dx+dw+2.6)}" y="${f1(y-h*.4)}" width="2.8" height="4" fill="#FFE3A0"/>`;
+  if(o.lights!==false){ s+=stringLights(l+3,eave+6,mid,ridge+8,1.2,6,x+y)+stringLights(mid,ridge+8,rr-3,eave+6,1.2,6,x*2+y); }
+  return s+`</g>`;
+}
+/* Abete decorato con spirale di lucine */
+function decoratedTree(x,y,s,seed){
+  const H=s*2.7, pts=[];
+  for(let i=0;i<34;i++){ const t=i/33, yy=y-H*.94+t*H*.9, hw=s*(.12+.95*t)*.92, a=t*Math.PI*7.2; const px=x+Math.sin(a)*hw; if(Math.cos(a)>-.2) pts.push([px,yy+Math.cos(a)*1.5]); }
+  return fir(x,y,s,{color:"#183428",snowOp:.75})+lightsOnPoints(pts,seed,1.4)+
+    `<g filter="url(#glow)"><use href="#star" x="${f1(x-s*.28)}" y="${f1(y-H-s*.3)}" width="${f1(s*.56)}" height="${f1(s*.56)}" style="color:#FFE39A"/></g>`;
+}
+function lampPost(x,y,h){
+  return `<circle cx="${f1(x)}" cy="${f1(y-h)}" r="16" fill="#FFD98A" opacity=".35" filter="url(#blur6)"/><ellipse cx="${f1(x)}" cy="${f1(y+1)}" rx="18" ry="4" fill="#FFD98A" opacity=".3" filter="url(#blur3)"/>
+   <path d="M${f1(x)} ${f1(y)} V${f1(y-h+4)}" stroke="#1C1612" stroke-width="2.2"/><path d="M${f1(x-4)} ${f1(y-h+4)} h8 l-1.5 -9 h-5Z" fill="#FFE7AE" stroke="#1C1612" stroke-width="1.2"/><path d="M${f1(x-5)} ${f1(y-h-5)} h10 l-5 -4Z" fill="#1C1612"/><path d="M${f1(x-5.5)} ${f1(y-h-5.5)} h11" stroke="#F4F8F6" stroke-width="1.6" stroke-linecap="round"/>`;
+}
+/* Slitta di Babbo Natale con renne, in silhouette */
+function sleigh(x,y,sc,col){
+  col=col||"#0A1410"; let deer="";
+  [56,80,104].forEach((dx,i)=>{ const dy=-i*4;
+    deer+=`<g transform="translate(${dx} ${dy})"><ellipse cx="0" cy="0" rx="9" ry="4.2"/><path d="M5 -2 L11 -9 L15 -9.5 L16.5 -7.5 L12.5 -6.5 L9 1Z"/><path d="M-6 3 l-6 4 M-3 3 l-2 7 M5 3 l6 3 M7 2 l7 1 M12 -9 l-3 -5 m1.5 2.5 l-3 -.5 M13.5 -9.5 l1.5 -5 m-.8 2.6 l3 -1" stroke="${col}" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M-9 -1 l-3 -2" stroke="${col}" stroke-width="1.6"/></g>`; });
+  return `<g transform="translate(${f1(x)} ${f1(y)}) scale(${sc})" fill="${col}">
+    <path d="M-2 9 Q-6 15 4 15 L34 15 Q42 15 42 10" stroke="${col}" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <path d="M3 10 L6 -2 Q18 -5 30 -1 L35 10 Z"/><circle cx="16" cy="-8" r="3.6"/><path d="M13 -10 Q16 -18 22 -14 L19 -10Z"/><circle cx="27" cy="-6" r="5.5"/>
+    <path d="M34 2 Q60 -4 104 -10" stroke="${col}" stroke-width=".7" fill="none"/>${deer}</g>`;
+}
+function moon(x,y,r){
+  return `<circle cx="${x}" cy="${y}" r="${r*3.2}" fill="#F7F1E6" opacity=".07" filter="url(#blur6)"/><circle cx="${x}" cy="${y}" r="${r*1.7}" fill="#F7F1E6" opacity=".09"/>
+   <circle cx="${x}" cy="${y}" r="${r}" fill="url(#moonG)"/><g fill="#CFC4A8" opacity=".35"><circle cx="${f1(x-r*.3)}" cy="${f1(y-r*.2)}" r="${f1(r*.18)}"/><circle cx="${f1(x+r*.25)}" cy="${f1(y+r*.3)}" r="${f1(r*.12)}"/><circle cx="${f1(x+r*.35)}" cy="${f1(y-r*.35)}" r="${f1(r*.08)}"/></g>`;
+}
+function skyStars(n,w,h,seed){
+  const r=rnd(seed); let s="";
+  for(let i=0;i<n;i++){ const x=f1(r()*w), y=f1(r()*h), rad=(r()*1.1+.3).toFixed(2), tw=i%3===0; s+=`<circle cx="${x}" cy="${y}" r="${rad}" fill="#FFF7E2" ${tw?`class="twinkle" style="animation-delay:${(r()*3).toFixed(2)}s"`:`opacity="${(r()*.5+.4).toFixed(2)}"`}/>`; }
+  return s;
+}
+function distantFirs(y,w,seed,col){
+  const r=rnd(seed); let s=""; for(let x=-4;x<w+6;x+=5+r()*7){ s+=fir(x,y+r()*4,4+r()*4,{snow:false,color:col,tiers:3}); } return s;
+}
+/* Crinale montuoso realistico (spostamento del punto medio) */
+function ridgePts(x0,x1,y,amp,seed,depth){
+  const r=rnd(seed); let pts=[[x0,y+(r()-.5)*amp],[x1,y+(r()-.5)*amp]];
+  let a=amp;
+  for(let d=0;d<(depth||7);d++){
+    const np=[];
+    for(let i=0;i<pts.length-1;i++){ const p=pts[i], q=pts[i+1]; np.push(p,[ (p[0]+q[0])/2, (p[1]+q[1])/2+(r()-.5)*a ]); }
+    np.push(pts[pts.length-1]); pts=np; a*=.56;
+  }
+  return pts;
+}
+function ridgePath(pts,bottom){ return "M"+pts.map(p=>f1(p[0])+" "+f1(p[1])).join(" L")+` L${f1(pts[pts.length-1][0])} ${bottom} L${f1(pts[0][0])} ${bottom}Z`; }
+function milkyWay(w,h,seed){
+  const r=rnd(seed); let s=`<g opacity=".55"><path d="M${f1(w*.05)} ${f1(h*.95)} Q${f1(w*.45)} ${f1(h*.35)} ${f1(w*.98)} ${f1(h*.02)}" stroke="#E8E4D6" stroke-width="${f1(h*.28)}" stroke-linecap="round" fill="none" opacity=".07" filter="url(#blur14)"/><path d="M${f1(w*.1)} ${f1(h*.9)} Q${f1(w*.45)} ${f1(h*.36)} ${f1(w*.95)} ${f1(h*.05)}" stroke="#F3EEDC" stroke-width="${f1(h*.1)}" stroke-linecap="round" fill="none" opacity=".06" filter="url(#blur6)"/></g>`;
+  for(let i=0;i<Math.round(w*.32);i++){
+    const t=r(), bx=(1-t)*(1-t)*w*.05+2*(1-t)*t*w*.45+t*t*w*.98, by=(1-t)*(1-t)*h*.95+2*(1-t)*t*h*.35+t*t*h*.02, off=(r()+r()+r()-1.5)*h*.12;
+    s+=`<circle cx="${f1(bx+off*.6)}" cy="${f1(by+off)}" r="${(r()*.5+.25).toFixed(2)}" fill="#FFF8E8" opacity="${(r()*.5+.25).toFixed(2)}"/>`;
+  }
+  return s;
+}
+function heroSVG(lit){
+  const W=1000, X=300; // scena larga: le casette stanno nella fascia centrale 300-700, sempre visibile
+  const far=ridgePts(-10,W+10,124,240,11,9), mid=ridgePts(-10,W+10,170,150,23,9), near=ridgePts(-10,W+10,196,40,37,7);
+  let s=`<svg viewBox="0 0 ${W} 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Il villaggio di Natale di notte tra le montagne innevate, con le finestre accese, le lucine e Lumi che brilla nel cielo">
+   <defs>
+    <linearGradient id="hSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#050C0A"/><stop offset="45%" stop-color="#0B1B16"/><stop offset="78%" stop-color="#1C3830"/><stop offset="100%" stop-color="#3B574B"/></linearGradient>
+    <linearGradient id="hFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#DCE5E0"/><stop offset="35%" stop-color="#9DB0A8"/><stop offset="100%" stop-color="#4F675D"/></linearGradient>
+    <linearGradient id="hMid" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#C5D2CC"/><stop offset="30%" stop-color="#5E776C"/><stop offset="100%" stop-color="#22392F"/></linearGradient>
+    <linearGradient id="hMist" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#C9D6D0" stop-opacity="0"/><stop offset="60%" stop-color="#C9D6D0" stop-opacity=".22"/><stop offset="100%" stop-color="#C9D6D0" stop-opacity="0"/></linearGradient>
+    <radialGradient id="hTown" cx="50%" cy="100%" r="60%"><stop offset="0%" stop-color="#FFC56E" stop-opacity=".28"/><stop offset="100%" stop-color="#FFC56E" stop-opacity="0"/></radialGradient>
+   </defs>
+   <rect width="${W}" height="300" fill="url(#hSky)"/>
+   ${milkyWay(W,190,5)}
+   <path d="M-20 130 Q240 70 500 104 Q760 136 1020 80 L1020 118 Q760 170 500 136 Q240 106 -20 170Z" fill="url(#aurora)" filter="url(#blur14)" opacity=".75"/>
+   ${skyStars(150,W,180,7)}${moon(X+340,72,18)}
+   <g opacity=".95">${sleigh(X+302,80,.5,"#08110D")}</g>
+   <ellipse cx="500" cy="250" rx="420" ry="110" fill="url(#hTown)"/>
+   <path d="${ridgePath(far,260)}" fill="url(#hFar)" opacity=".62"/><path d="M${far.map(p=>f1(p[0])+" "+f1(p[1])).join(" L")}" stroke="#EEF4F0" stroke-width="1.2" fill="none" opacity=".45"/>
+   <rect x="0" y="150" width="${W}" height="60" fill="url(#hMist)"/>
+   <path d="${ridgePath(mid,260)}" fill="url(#hMid)" opacity=".85"/><path d="M${mid.map(p=>f1(p[0])+" "+f1(p[1])).join(" L")}" stroke="#E2EBE6" stroke-width="1" fill="none" opacity=".4"/>
+   <rect x="0" y="176" width="${W}" height="44" fill="url(#hMist)"/>
+   <path d="${ridgePath(near,260)}" fill="#1A3128"/>
+   ${distantFirs(206,W,3,"#132A21")}
+   <path d="M0 232 Q250 214 500 226 Q760 212 1000 228 L1000 300 L0 300Z" fill="url(#snowG)"/>`;
+  // boschetti ai lati (solo alberi, così un eventuale taglio sui bordi non spezza nessuna casa)
+  const r=rnd(91);
+  for(let x=10;x<290;x+=18+r()*16) s+=fir(x,236+r()*10,9+r()*8,{color:"#15301F"});
+  for(let x=712;x<990;x+=18+r()*16) s+=fir(x,236+r()*10,9+r()*8,{color:"#15301F"});
+  s+=house(X+52,246,48,38,{wall:"#7E2F33"})+decoratedTree(X+140,246,17,21)+house(X+178,240,58,46,{wall:"#BFAE90",roof:"#3A2A22"})+house(X+268,248,44,34,{wall:"#2C4A3D"})+house(X+334,253,38,30,{wall:"#5A4636"});
+  s+=`<path d="M0 262 Q250 246 500 256 Q760 246 1000 258 L1000 300 L0 300Z" fill="url(#snowG)"/>
+   <path d="M80 278 Q340 262 560 272 Q760 264 960 276" stroke="#C8D6D0" stroke-width="2" fill="none" opacity=".55"/>`;
+  s+=lampPost(X+122,268,30)+lampPost(X+312,270,28)+lampPost(220,270,26)+lampPost(790,272,26);
+  [[X+12,288,22],[X+44,294,15],[X+404,292,24],[X+430,298,15],[150,292,24],[240,298,16],[820,294,22],[900,290,26],[60,296,18],[960,298,18]].forEach(a=>s+=fir(a[0],a[1],a[2],{color:"#0F231A"}));
+  const litCount=lit||0;
+  for(let i=0;i<24;i++){
+    const a=Math.PI*(1.06+.88*(i/23)), cx=500+Math.cos(a)*172, cy=176+Math.sin(a)*100, on=i<litCount;
+    s+=`<g${on?' filter="url(#glowS)"':""}><use href="#star" x="${f1(cx-4.5)}" y="${f1(cy-4.5)}" width="9" height="9" style="color:${on?"#FFE39A":"rgba(247,241,230,.14)"}"/></g>`;
+  }
+  s+=`<g class="bob"><use href="#lumi" x="466" y="92" width="68" height="68"/></g></svg>`;
+  return s;
+}
+const G=`stroke="#E9CF95" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#glowS)"`;
+function heartPts(cx,cy,sc,n){ const p=[]; for(let i=0;i<n;i++){ const t=i/n*Math.PI*2; p.push([cx+16*Math.pow(Math.sin(t),3)*sc, cy-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*sc]); } return p; }
+function polaroid(x,y,rot,inner){ return `<g transform="rotate(${rot} ${x+30} ${y+34})"><rect x="${x}" y="${y}" width="60" height="70" rx="2" fill="#F5EFE3"/><rect x="${x+5}" y="${y+5}" width="50" height="46" fill="#1E3A2F"/>${inner||""}<circle cx="${x+30}" cy="${y-2}" r="2.2" fill="#C6A15B"/></g>`; }
+const MOTIFS = {
+  arrivo:()=>`<path d="M20 30 Q90 40 150 92" stroke="url(#trail)" stroke-width="3" fill="none" stroke-linecap="round" filter="url(#glowS)"/>${house(214,170,56,40,{wall:"#7E2F33"})}`,
+  sorriso:()=>`${stringLights(40,58,280,58,34,22,5,1.9)}${house(214,172,52,36,{wall:"#BFAE90",roof:"#3A2A22",lights:false})}`,
+  musica:()=>`${stringLights(10,30,310,36,16,22,9,1.5)}<g ${G}><path d="M66 128 v-46 l20 -6 v42"/><ellipse cx="60" cy="128" rx="6.5" ry="5" fill="#E9CF95"/><ellipse cx="80" cy="118" rx="6.5" ry="5" fill="#E9CF95"/><path d="M252 112 v-40 q12 4 16 16"/><ellipse cx="246" cy="112" rx="6.5" ry="5" fill="#E9CF95"/></g>`,
+  foto:()=>`${stringLights(20,52,300,52,26,18,13,1.7)}${polaroid(70,80,-7,`<path d="M75 136 l14 -16 l10 10 l8 -6 l18 12z" fill="#C6A15B" opacity=".8"/>`)}${polaroid(196,84,6,`<circle cx="226" cy="108" r="9" fill="#E9CF95" opacity=".85"/>`)}`,
+  lettera:()=>`<g transform="rotate(-7 100 130)"><rect x="56" y="104" width="92" height="60" rx="3" fill="#F5EFE3"/><path d="M56 106 L102 138 L148 106" stroke="#C6A15B" stroke-width="2" fill="none"/><circle cx="102" cy="138" r="8" fill="#7E2F33"/><circle cx="102" cy="138" r="4" fill="none" stroke="#B85A5A" stroke-width="1"/></g>${lightsOnPoints([[180,60],[214,48],[250,62],[276,44],[296,70]],17,1.6)}`,
+  nicola:()=>`${lampPost(276,172,52)}<g ${G}><path d="M222 166 V74 Q222 56 238 56 Q252 56 252 70 Q252 80 242 80"/></g><g transform="rotate(-12 82 112)" filter="url(#glowS)"><use href="#star" x="58" y="88" width="48" height="48" style="color:#F5EFE3"/></g>`,
+  albero:()=>`${decoratedTree(250,174,32,29)}`,
+  elfo:()=>`${fir(286,176,22,{color:"#14291F"})}<use href="#fiocco" x="200" y="88" width="72" height="86"/>`,
+  concerto:()=>`${house(206,172,64,44,{wall:"#2C4A3D"})}<g ${G}><path d="M40 100 v-34 l16 -5 v32"/><ellipse cx="35" cy="100" rx="5.5" ry="4.2" fill="#E9CF95"/><ellipse cx="51" cy="93" rx="5.5" ry="4.2" fill="#E9CF95"/><path d="M182 80 v-26 q10 3 12 12"/><ellipse cx="177" cy="80" rx="5.5" ry="4.2" fill="#E9CF95"/></g>`,
+  ritratto:()=>`<rect x="190" y="64" width="102" height="92" rx="3" fill="#8E6E34"/><rect x="194" y="68" width="94" height="84" fill="none" stroke="#E9CF95" stroke-width="1.5"/><rect x="200" y="74" width="82" height="72" fill="#EDE5D3"/>
+    <g fill="#33473E"><circle cx="224" cy="102" r="9"/><path d="M210 146 Q212 116 224 114 Q236 116 238 146Z"/><circle cx="258" cy="100" r="9.5"/><path d="M243 146 Q245 114 258 112 Q271 114 273 146Z"/><circle cx="241" cy="124" r="6"/><path d="M232 146 Q234 132 241 131 Q248 132 250 146Z"/></g>${lightsOnPoints([[196,60],[214,56],[232,58],[250,56],[268,58],[286,60]],31,1.5)}`,
+  caccia:()=>`<use href="#fiocco" x="40" y="96" width="60" height="72"/>${fir(256,176,26,{color:"#14291F"})}<g filter="url(#glowS)"><use href="#star" x="276" y="140" width="20" height="20" style="color:#F5EFE3"/></g>`,
+  libro:()=>`<ellipse cx="160" cy="120" rx="80" ry="34" fill="#FFD98A" opacity=".25" filter="url(#blur6)"/><path d="M160 152 Q120 134 74 142 L74 98 Q120 90 160 108 Q200 90 246 98 L246 142 Q200 134 160 152Z" fill="#F5EFE3"/><path d="M160 108 V152" stroke="#C6A15B" stroke-width="1.6"/><g stroke="#B9A57E" stroke-width="1.2" opacity=".8"><path d="M90 110 h50 M90 119 h46 M90 128 h40 M178 110 h52 M178 119 h48 M178 128 h42"/></g>${lightsOnPoints([[150,86],[172,74],[146,62],[178,52],[160,40]],37,1.3)}`,
+  battesimo:()=>`<g opacity=".5" filter="url(#blur3)"><path d="M240 20 L200 170 L290 170Z" fill="url(#beam)"/></g><g filter="url(#glowS)" fill="#F7F3EA"><path d="M222 108 Q226 78 252 66 Q248 88 240 106Z" opacity=".85"/><path d="M200 114 Q214 103 232 107 Q246 109 258 103 L282 95 L277 105 L284 111 L256 112 Q240 122 222 122 Q207 122 200 114Z"/><circle cx="204" cy="110" r="6.5"/><path d="M198 108 l-7 2.5 l7 2Z" fill="#E9CF95"/><path d="M230 108 Q248 82 276 80 Q262 96 246 110Z"/></g><circle cx="202.5" cy="108.5" r="1.1" fill="#2A2A2A"/><g fill="#CFE2EE" opacity=".85"><path d="M70 98 q6 10 0 14 q-6 -4 0 -14z"/><path d="M88 116 q5 8 0 11 q-5 -3 0 -11z"/><path d="M58 124 q5 8 0 11 q-5 -3 0 -11z"/></g>`,
+  mesi:()=>`<g filter="url(#glowS)">${[0,1,2,3,4,5,6].map(i=>{const a=Math.PI*(1.12+.76*i/6);return `<use href="#star" x="${f1(160+Math.cos(a)*122-11)}" y="${f1(156+Math.sin(a)*92-11)}" width="22" height="22" style="color:#FFE39A"/>`}).join("")}</g>`,
+  cuore:()=>`${lightsOnPoints(heartPts(240,108,2.6,30),41,1.7)}`,
+  voce:()=>`<g stroke="#E9CF95" stroke-width="3" stroke-linecap="round" filter="url(#glowS)">${[10,20,32,16,38,24,44,24,38,16,32,20,10].map((h,i)=>`<path d="M${84+i*12} ${f1(116-h/2)} v${h}"/>`).join("")}</g>`,
+  ricordo:()=>`${stringLights(150,40,310,48,14,10,43,1.6)}${polaroid(206,72,-5,`<path d="M211 123 l16 -18 l12 12 l9 -7 l18 13z" fill="#C6A15B" opacity=".8"/><circle cx="250" cy="90" r="5" fill="#E9CF95"/>`)}<use href="#fiocco" x="36" y="100" width="56" height="68"/>`,
+  ombre:()=>`<rect x="186" y="44" width="128" height="120" rx="6" fill="#D8D2C2" opacity=".12"/><path d="M60 120 L190 50 L190 170Z" fill="url(#beam)" opacity=".7"/><circle cx="60" cy="120" r="6" fill="#FFF3D0" filter="url(#glow)"/>
+    <g fill="#08110D" opacity=".7"><ellipse cx="250" cy="112" rx="24" ry="16"/><ellipse cx="238" cy="84" rx="5.5" ry="18" transform="rotate(-12 238 84)"/><ellipse cx="255" cy="82" rx="5.5" ry="18" transform="rotate(10 255 82)"/><circle cx="273" cy="118" r="7"/></g>`,
+  desiderio:()=>`<path d="M30 34 L196 118" stroke="url(#trail)" stroke-width="3.5" stroke-linecap="round" filter="url(#glowS)"/>${lightsOnPoints([[40,70],[70,52],[100,80],[258,60],[290,90]],47,1.2)}`,
+  vigilia:()=>`<g filter="url(#glowS)">${[...Array(23)].map((_,i)=>{const r=rnd(i*7+3);const z=(7+r()*8).toFixed(0);return `<use href="#star" x="${(20+r()*280).toFixed(0)}" y="${(12+r()*86).toFixed(0)}" width="${z}" height="${z}" style="color:#FFE39A"/>`}).join("")}</g>${house(60,172,40,30,{wall:"#7E2F33"})}${house(226,176,42,30,{wall:"#BFAE90",roof:"#3A2A22"})}`,
+  finale:()=>`${moon(236,74,30)}${sleigh(150,80,.85,"#06100C")}<g filter="url(#glowS)">${[...Array(24)].map((_,i)=>{const a=Math.PI*(1.05+.9*i/23);return `<use href="#star" x="${f1(160+Math.cos(a)*142-5)}" y="${f1(168+Math.sin(a)*122-5)}" width="10" height="10" style="color:#FFE39A"/>`}).join("")}</g>${decoratedTree(262,184,14,53)}`
+};
+function dayArt(d){
+  const m=(MOTIFS[d.art]||MOTIFS.arrivo)();
+  const lumiPos={elfo:[90,62],caccia:[150,54],ritratto:[84,64],finale:[70,96],nicola:[140,60],albero:[100,64],ricordo:[124,58],sorriso:[128,74],foto:[128,104],cuore:[80,72],ombre:[96,40],lettera:[176,84],concerto:[100,60]}[d.art]||[128,62];
+  return `<svg viewBox="0 0 320 200" role="img" aria-label="Illustrazione del giorno ${d.n}: ${esc(d.title)}">
+   <rect width="320" height="200" fill="url(#skyV)"/>
+   <path d="M-20 70 Q90 30 180 60 Q260 84 340 40 L340 80 Q260 120 180 96 Q90 70 -20 110Z" fill="url(#aurora)" filter="url(#blur14)" opacity=".8"/>
+   ${skyStars(40,320,130,d.n*13)}
+   <path d="M0 160 Q80 144 160 154 Q240 140 320 156 L320 200 L0 200Z" fill="#9FB3AA" opacity=".5"/>
+   ${distantFirs(162,320,d.n*5,"#18302A")}
+   <path d="M0 172 Q80 156 160 166 Q240 152 320 168 L320 200 L0 200Z" fill="url(#snowG)"/>
+   ${fir(16,190,17,{color:"#0F231A"})}${fir(306,194,19,{color:"#0F231A"})}
+   ${m}
+   <g class="bob"><use href="#lumi" x="${lumiPos[0]}" y="${lumiPos[1]}" width="64" height="64"/></g>
+  </svg>`;
+}
+function constellationSVG(st){
+  // albero di Natale fatto di 24 stelle: 1,2,3,4,5,6 + 3 nel tronco
+  const pts=[]; const rows=[1,2,3,4,5,6];
+  rows.forEach((n,ri)=>{ for(let i=0;i<n;i++){ pts.push([160+(i-(n-1)/2)*44, 70+ri*44]); } });
+  pts.push([160,334],[160,378],[160,422]);
+  pts.reverse(); // la prima stellina alla base, la ventiquattresima in punta
+  const lines=[]; for(let i=0;i<pts.length-1;i++){ lines.push(`<path d="M${pts[i][0]} ${pts[i][1]} L${pts[i+1][0]} ${pts[i+1][1]}" />`); }
+  let s=`<svg viewBox="0 0 320 450" role="img" aria-label="Le 24 stelline formano un albero di Natale">
+    ${skyStars(40,320,450,99)}
+    <g stroke="rgba(228,201,140,.22)" stroke-width="1" fill="none">${lines.join("")}</g>`;
+  pts.forEach((p,i)=>{
+    const done = !!st.completed[i+1];
+    s+=`<g><use href="#star" x="${p[0]-15}" y="${p[1]-15}" width="30" height="30" style="color:${done?"#E4C98C":"rgba(247,241,230,.14)"};${done?"filter:drop-shadow(0 0 6px rgba(255,226,160,.8))":""}"/>
+       <text x="${p[0]}" y="${p[1]+27}" text-anchor="middle" font-size="10" font-family="Mulish, sans-serif" fill="${done?"#E4C98C":"rgba(247,241,230,.35)"}">${i+1}</text></g>`;
+  });
+  s+=`<g class="bob"><use href="#lumi" x="128" y="0" width="64" height="64"/></g></svg>`;
+  return s;
+}
+
+/* =====================================================================
+   Utilità UI
+   ===================================================================== */
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function icon(id,cls){ return `<svg class="${cls||""}" aria-hidden="true"><use href="#${id}"/></svg>`; }
+let toastT=null;
+function toast(msg){ const t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"),3200); }
+function count(st){ return Object.keys(st.completed).length; }
+function unlocked(){
+  if(preview.on){ return preview.sim==="all" ? 24 : +preview.sim; }
+  return realUnlocked();
+}
+function dayStatus(n){ const st=S(); if(st.completed[n]) return "done"; return n<=unlocked() ? "open" : "locked"; }
+function greeting(){
+  const h = romeNow().h;
+  return h<5 ? "Buonanotte" : h<13 ? "Buongiorno" : h<18 ? "Buon pomeriggio" : "Buonasera";
+}
+function dateLabel(){
+  const r = romeNow();
+  if(preview.on && preview.sim!=="all"){
+    const d=+preview.sim; if(d===0) return "Anteprima: 30 novembre 2026";
+    const wd=new Date(Date.UTC(2026,11,d)).getUTCDay(); return "Anteprima: "+WEEKDAYS[wd]+" "+d+" dicembre 2026";
+  }
+  return WEEKDAYS[r.wd].charAt(0).toUpperCase()+WEEKDAYS[r.wd].slice(1)+" "+r.d+" "+MONTHS[r.m-1]+" "+r.y;
+}
+function fmtDone(iso){ try{ const d=new Date(iso); return d.toLocaleDateString("it-IT",{timeZone:"Europe/Rome",day:"numeric",month:"long"}); }catch(e){ return ""; } }
+
+/* =====================================================================
+   Rendering
+   ===================================================================== */
+const app = document.getElementById("app");
+function topbar(){
+  return `<header class="topbar"><div class="wrap">
+    <button class="brand" data-act="home" aria-label="Torna al villaggio"><svg aria-hidden="true"><use href="#lumi"/></svg><span>Il Natale di Bianca</span></button>
+    <button class="iconbtn" data-act="toggle-music" aria-pressed="${prefs.music}" aria-label="${prefs.music?"Ferma il carillon":"Suona il carillon"}">${icon("i-music")}</button>
+    <button class="iconbtn" data-act="toggle-sound" aria-pressed="${prefs.sound}" aria-label="${prefs.sound?"Disattiva i suoni":"Attiva i suoni"}">${icon(prefs.sound?"i-sound":"i-mute")}</button>
+  </div></header>${previewBar()}`;
+}
+/* Ghirlanda di abete con lucine sotto la barra superiore (immagine generata una volta) */
+function buildGarland(){
+  try{
+    const r=rnd(77), W=300, greens=["#1B3628","#244634","#2D5541","#163022","#3A644E","#20402F"];
+    const y0=x=>10+Math.sin(x/W*Math.PI*4)*2.2;
+    let nd="", sn="", halo="", bulb="", bb="";
+    for(let x=-8;x<W+8;x+=1.5){
+      const cy=y0(x);
+      for(let k=0;k<4;k++){
+        const a=r()*Math.PI*2, len=5+r()*6, x2=x+Math.cos(a)*len, y2=cy+Math.sin(a)*len*.75;
+        const up=Math.sin(a)<-.5 && r()<.22;
+        nd+=`<path d="M${f1(x)} ${f1(cy)}L${f1(x2)} ${f1(y2)}" stroke="${up?"#E6EEE9":greens[Math.floor(r()*greens.length)]}"${up?' stroke-opacity=".8"':""}/>`;
+      }
+    }
+    const cols=["#FFE9B8","#FFD27A","#FFF6DE","#F6B95E","#E9776C"];
+    for(let i=0;i<12;i++){
+      const x=12.5+i*25, y=y0(x)+3+Math.sin(i*1.7)*1.5, c=cols[i%cols.length], d=((i*.37)%2.4).toFixed(2);
+      halo+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="5" fill="${c}" opacity=".5"/>`;
+      bulb+=`<circle class="t" style="animation-delay:${d}s" cx="${f1(x)}" cy="${f1(y)}" r="1.8" fill="${c}"/>`;
+    }
+    [[75,"#C6A15B"],[225,"#8F3438"]].forEach(([x,c])=>{ const y=y0(x)+9; bb+=`<path d="M${x} ${f1(y-6)}v3" stroke="#8A6A30" stroke-width=".8"/><circle cx="${x}" cy="${f1(y)}" r="3.6" fill="${c}"/><circle cx="${x-1.2}" cy="${f1(y-1.3)}" r="1" fill="#fff" opacity=".6"/>`; });
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} 26" width="${W}" height="26"><defs><filter id="b" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2"/></filter></defs><style>.t{animation:t 2.6s ease-in-out infinite}@keyframes t{0%,100%{opacity:1}50%{opacity:.35}}@media (prefers-reduced-motion:reduce){.t{animation:none}}</style><g stroke-width="1.15" stroke-linecap="round">${nd}</g>${bb}<g filter="url(#b)">${halo}</g>${bulb}</svg>`;
+    document.documentElement.style.setProperty("--garland",`url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
+  }catch(e){}
+}
+function previewBar(){
+  if(!preview.on) return "";
+  let opts=`<option value="all"${preview.sim==="all"?" selected":""}>Tutte aperte</option><option value="0"${preview.sim==="0"?" selected":""}>30 novembre</option>`;
+  for(let i=1;i<=24;i++) opts+=`<option value="${i}"${preview.sim===String(i)?" selected":""}>${i} dicembre</option>`;
+  return `<div class="preview-banner"><div class="wrap"><span>Anteprima</span><select id="simsel" aria-label="Data simulata">${opts}</select><button data-act="exit-preview">Esci</button></div></div>`;
+}
+function nav(){
+  const items=[["home","i-home","Villaggio"],["stars","i-star","Stelline"],["memories","i-book","Ricordi"],["settings","i-gear","Impostazioni"]];
+  return `<nav class="nav" aria-label="Navigazione"><div class="wrap">${items.map(([v,ic,l])=>`<button data-act="go" data-view="${v}"${ui.view===v?' aria-current="page"':""}>${icon(ic)}${l}</button>`).join("")}</div></nav>`;
+}
+function render(){
+  try{
+    let html = topbar();
+    if(ui.view==="day") html += viewDay();
+    else if(ui.view==="stars") html += viewStars();
+    else if(ui.view==="memories") html += viewMemories();
+    else if(ui.view==="settings") html += viewSettings();
+    else if(ui.view==="parchment") html += viewParchment();
+    else html += viewHome();
+    if(ui.view!=="day") html += nav();
+    app.innerHTML = html;
+    afterRender();
+  }catch(e){
+    console.error(e);
+    app.innerHTML = `<div class="wrap" style="padding:40px 18px"><h2>Qualcosa non ha funzionato</h2><p class="muted">I progressi sono salvati. Tocca il pulsante per tornare al villaggio.</p><button class="btn btn-gold" onclick="location.reload()">Ricarica il calendario</button></div>`;
+  }
+}
+function afterRender(){
+  const sel=document.getElementById("simsel");
+  if(sel) sel.addEventListener("change",()=>{ preview.sim=sel.value; render(); });
+  const team=document.getElementById("teamname");
+  if(team) team.addEventListener("change",()=>{ const v=team.value.trim().slice(0,60); S().team = v?{name:v,t:Date.now()}:null; persist(); toast(v?"Nome della squadra salvato.":"Nome della squadra rimosso."); });
+  document.querySelectorAll("textarea[data-note]").forEach(ta=>{
+    ta.addEventListener("change",()=>{ const d=+ta.dataset.note; const v=ta.value.trim(); if(v) S().notes[d]={text:v.slice(0,5000),t:Date.now()}; else delete S().notes[d]; persist(); toast(preview.on?"Anteprima: il ricordo non viene salvato.":"Ricordo salvato."); });
+  });
+  document.querySelectorAll("input[type=file][data-photo]").forEach(inp=>{
+    inp.addEventListener("change",()=>{ const d=inp.dataset.photo==="pick"?(+document.getElementById("albumday").value||0):+inp.dataset.photo; addPhotos([...inp.files],d); inp.value=""; });
+  });
+  const imp=document.getElementById("importfile");
+  if(imp) imp.addEventListener("change",()=>{ if(imp.files[0]) importBackup(imp.files[0]); imp.value=""; });
+  if(ui.view==="home") startCountdown(); else stopCountdown();
+  if(ui.view==="parchment") makeParchment();
+}
+
+function viewHome(){
+  const st=S(), c=count(st), u=unlocked();
+  const team = st.team ? `Squadra “${esc(st.team.name)}”` : "";
+  const todayN = u>=1 ? Math.min(u,24) : 0;
+  const todayDone = todayN && st.completed[todayN];
+  let cta="";
+  if(u===0){
+    cta = `<div class="countdown" aria-live="off"><p>La prima stellina si accende il 1° dicembre a mezzanotte</p><div class="cd" id="cd"></div></div>`;
+  }else if(todayN){
+    const d=DAYS[todayN-1];
+    cta = todayDone
+      ? `<div class="today-cta"><button class="btn btn-ghost" data-act="open" data-day="${todayN}">Rivedi la giornata ${todayN}: ${esc(d.title)}</button></div>`
+      : `<div class="today-cta"><button class="btn btn-gold" data-act="open" data-day="${todayN}">Apri la giornata ${todayN}</button></div>`;
+  }
+  let tiles="";
+  for(let i=1;i<=24;i++){
+    const s=dayStatus(i), isToday = i===todayN && s==="open";
+    const d=DAYS[i-1];
+    const label = s==="locked" ? `Giorno ${i}, ancora chiuso` : s==="done" ? `Giorno ${i}, ${d.title}, stellina conquistata` : `Giorno ${i}, ${d.title}, disponibile`;
+    tiles += `<button class="win ${s==="done"?"done":s==="open"?"open":"locked"}${isToday?" today":""}" data-act="open" data-day="${i}" aria-label="${esc(label)}">
+      ${s==="locked"?`<span class="frost"></span>${icon("i-lock","lock")}`:""}
+      ${s==="done"?`<svg class="starmark" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>`:""}
+      ${isToday?`<span class="tag">Oggi</span>`:""}
+      <span class="num">${i}</span></button>`;
+  }
+  return `<main class="view">
+   <section class="hero"><div class="hero-art">${heroSVG(c)}<div class="snow">${snowflakes()}</div>
+     <div class="hero-title"><h1>Il Natale di Bianca</h1><p>La missione delle 24 stelline</p></div></div></section>
+   <div class="wrap">
+     <section class="greet">
+       <h2>${greeting()}, Andrea, Beatrice e Bianca</h2>
+       <div class="date">${esc(dateLabel())}${team?` – ${team}`:""}</div>
+       <div class="progress"><div class="count">${c}<small> / 24 stelline</small></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="24" aria-valuenow="${c}" aria-label="Stelline conquistate"><b style="width:${(c/24*100).toFixed(1)}%"></b></div></div>
+       ${cta}
+     </section>
+     <div class="section-title"><h2>Il calendario</h2><span>Una finestra al giorno</span></div>
+     <section class="calendar" aria-label="Calendario delle 24 giornate">${tiles}</section>
+     <div class="legend"><span><i style="background:#2E4A3D"></i>Ancora chiusa</span><span><i style="background:#E9C37A"></i>Disponibile</span><span><i style="background:#1B3128;box-shadow:inset 0 0 0 2px #C6A15B"></i>Stellina conquistata</span></div>
+     ${c===24?`<div style="display:grid;gap:12px"><button class="btn btn-gold" data-act="go" data-view="parchment">Crea la pergamena ricordo</button><button class="btn btn-ghost" data-act="go" data-view="stars">Guarda il cielo delle 24 stelline</button></div>`:""}
+     <div class="spacer"></div>
+   </div></main>`;
+}
+function snowflakes(){
+  const r=rnd(42); let s="";
+  for(let i=0;i<22;i++){ const sz=(r()*3+2).toFixed(1); s+=`<i style="left:${(r()*100).toFixed(1)}%;width:${sz}px;height:${sz}px;animation-duration:${(r()*8+9).toFixed(1)}s;animation-delay:-${(r()*12).toFixed(1)}s;opacity:${(r()*.5+.35).toFixed(2)}"></i>`; }
+  return s;
+}
+let cdTimer=null;
+function startCountdown(){
+  stopCountdown();
+  const tick=()=>{
+    const el=document.getElementById("cd");
+    if(unlocked()!==currentUnlockedSnapshot){ currentUnlockedSnapshot=unlocked(); render(); return; }
+    if(!el) return;
+    let ms=Math.max(0,START_UTC-Date.now());
+    if(preview.on && ms===0) ms=86400000;
+    const d=Math.floor(ms/86400000), h=Math.floor(ms/3600000)%24, m=Math.floor(ms/60000)%60, s=Math.floor(ms/1000)%60;
+    el.innerHTML=[[d,"giorni"],[h,"ore"],[m,"minuti"],[s,"secondi"]].map(([v,l])=>`<div><b>${String(v).padStart(2,"0")}</b><span>${l}</span></div>`).join("");
+  };
+  tick(); cdTimer=setInterval(tick,1000);
+}
+function stopCountdown(){ clearInterval(cdTimer); cdTimer=null; }
+let currentUnlockedSnapshot = 0;
+
+function viewDay(){
+  const n=ui.day, d=DAYS[n-1], st=S(), s=dayStatus(n);
+  const head = `<section class="day-head"><div class="wrap">
+     <button class="back" data-act="home">${icon("i-back")}Torna al villaggio</button>
+     <div class="day-art">${dayArt(d)}</div>
+     <div class="day-meta"><div class="n">Giorno ${n} – ${n} dicembre</div><h1>${esc(d.title)}</h1>${d.special?`<span class="badge">${esc(d.special)}</span>`:""}</div>
+   </div></section>`;
+  const story = `<div class="story">${d.story.map(p=>`<p>${esc(p)}</p>`).join("")}</div>`;
+  const facts = `<div class="facts"><div class="fact"><b>Durata</b><span>${esc(d.duration)}</span></div><div class="fact"><b>Da conquistare</b><span>${esc(d.star)}</span></div>${d.materials && d.materials!=="Nessuno"?`<div class="fact wide"><b>Materiali</b><span>${esc(d.materials)}</span></div>`:""}</div>`;
+  let body="";
+  if(ui.phase==="intro"){
+    body = `${story}
+      <div class="panel"><h3>La missione</h3><p class="summary">${esc(d.summary)}</p>${facts}
+      ${s==="done"
+        ? `<div class="done-box"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg><strong>Stellina conquistata${st.completed[n]&&!preview.on?" il "+fmtDone(st.completed[n]):""}</strong></div>
+           <div class="row"><button class="btn btn-gold" data-act="start">Rivedi la missione</button><button class="btn btn-ghost" data-act="replay">Rivedi la festa</button></div>`
+        : `<button class="btn btn-red" data-act="start">INIZIA LA MISSIONE</button>`}
+      </div>`;
+  }else{
+    const checks = ui.checks[n]||{};
+    body = `<div class="panel" style="margin-top:24px"><h3>Le istruzioni</h3><p class="muted">Tocca ogni passaggio quando lo avete fatto. La partecipazione di Bianca è sempre libera: seguite i suoi tempi.</p>
+      ${d.note?`<div class="note">${esc(d.note)}</div>`:""}
+      <ol class="steps">${d.steps.map((t,i)=>`<li><button data-act="check" data-i="${i}" aria-pressed="${!!checks[i]}"><span class="ck">${i+1}</span><span class="txt">${esc(t)}</span></button></li>`).join("")}</ol>
+      ${d.safety?`<div class="note safety"><strong>Sicurezza.</strong> ${esc(d.safety)}</div>`:""}
+      ${d.readAloud?`<div class="panel" style="box-shadow:none"><h3>Da leggere a Bianca</h3><p class="readaloud">${esc(d.readAloud)}</p></div>`:""}
+      ${d.links?`<div class="row" style="margin-top:12px"><button class="btn btn-ghost btn-small" data-act="go" data-view="stars">Apri le stelline</button><button class="btn btn-ghost btn-small" data-act="go" data-view="memories">Apri l’album</button></div>`:""}
+      </div>
+      ${d.letter?letterHTML():""}
+      ${d.team?`<div class="panel"><label class="lbl" for="teamname">Il nome della vostra squadra (facoltativo)</label><input type="text" id="teamname" maxlength="60" value="${esc(st.team?st.team.name:"")}" placeholder="Per esempio: I Custodi delle Stelle" autocomplete="off"></div>`:""}
+      <div class="panel"><h3>Un ricordo di oggi</h3><p class="muted">Facoltativo: una frase, un dettaglio, una foto.</p>
+        <label class="sr" for="note${n}">Ricordo del giorno ${n}</label>
+        <textarea id="note${n}" data-note="${n}" placeholder="Scrivete qui, se vi va…">${esc(st.notes[n]?st.notes[n].text:"")}</textarea>
+        <div class="row" style="margin-top:12px"><label class="btn btn-ghost btn-small" style="cursor:pointer">Aggiungi foto<input type="file" accept="image/*" multiple data-photo="${n}" class="sr"></label></div>
+        ${thumbs(n)}
+      </div>
+      <p class="closing">${esc(d.closing)}</p>
+      <div style="margin:18px 0 40px">${s==="done"
+        ? `<button class="btn btn-ghost" data-act="replay">Rivedi la festa</button>`
+        : `<button class="btn btn-gold" data-act="complete" style="min-height:64px;font-size:19px">MISSIONE COMPLETATA!</button>`}
+        <button class="btn btn-ghost" data-act="home" style="margin-top:12px">Torna al villaggio</button></div>`;
+  }
+  return `<main class="view">${head}<div class="wrap">${body}</div></main>`;
+}
+function letterHTML(){
+  return `<article class="letter" aria-label="Lettera di Babbo Natale"><p><em>${esc(FINAL_LETTER.open)}</em></p>${FINAL_LETTER.body.map(p=>`<p>${esc(p)}</p>`).join("")}<div class="sign">${esc(FINAL_LETTER.sign).replace("\n","<br>")}</div><p class="ps">${esc(FINAL_LETTER.ps)}</p></article>`;
+}
+function thumbs(day){
+  const ps = photoCache.filter(p=>p.day===day);
+  if(!ps.length) return "";
+  return `<div class="thumbs">${ps.map(p=>`<button data-act="photo" data-id="${esc(p.id)}" aria-label="Apri la foto"><img src="${esc(photoURL(p))}" alt="Foto del giorno ${day}" loading="lazy"></button>`).join("")}</div>`;
+}
+
+function viewStars(){
+  const st=S(), c=count(st), all = c===24;
+  return `<main class="view sky"><div class="wrap" style="padding-top:20px;padding-bottom:120px;text-align:center">
+    <h1 style="font-size:32px">${all?"Il cielo è di nuovo acceso":"Il cielo delle stelline"}</h1>
+    <p style="color:var(--gold-soft);font-family:var(--serif);font-style:italic;font-size:19px;margin-top:6px">${c} stelline su 24 sono tornate a brillare</p>
+    <div class="constellation">${constellationSVG(st)}</div>
+    ${all?`<p style="font-family:var(--serif);font-size:19px;line-height:1.6">Ventiquattro giorni, ventiquattro missioni, ventiquattro stelline. Il villaggio del Polo Nord è illuminato, e Babbo Natale può finalmente festeggiare.</p>${letterHTML()}`:`<p class="muted" style="color:#C9C2B3">Ogni missione completata accende una stella dell’albero.</p>`}
+    ${all||preview.on?`<button class="btn btn-gold" data-act="go" data-view="parchment" style="margin-top:12px">Crea la pergamena ricordo</button>`:""}
+    <button class="btn ${all||preview.on?"btn-ghost":"btn-gold"}" data-act="home" style="margin-top:12px;${all||preview.on?"color:var(--cream);border-color:rgba(247,241,230,.3)":""}">Torna al villaggio</button>
+  </div></main>`;
+}
+
+function viewMemories(){
+  const st=S();
+  const daysWithPhotos = [...new Set(photoCache.map(p=>p.day))].sort((a,b)=>a-b);
+  const opts = `<option value="0">Senza giornata</option>`+DAYS.map(d=>`<option value="${d.n}"${d.n===Math.max(1,Math.min(unlocked(),24))?" selected":""}>${d.n} – ${esc(d.title)}</option>`).join("");
+  const album = daysWithPhotos.length ? daysWithPhotos.map(dn=>`<div class="album-day"><h3>${dn?`Giorno ${dn} – ${esc(DAYS[dn-1].title)}`:"Altre foto"}</h3>${thumbs(dn)}</div>`).join("")
+    : `<div class="empty"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#lumi"/></svg>L’album è ancora vuoto. Aggiungete le foto che volete, quando volete.</div>`;
+  const notes = Object.keys(st.notes).map(Number).sort((a,b)=>a-b);
+  const diary = notes.length ? notes.map(n=>`<div class="diary-item panel"><h3>Giorno ${n} – ${esc(DAYS[n-1].title)}</h3><label class="sr" for="dn${n}">Ricordo del giorno ${n}</label><textarea id="dn${n}" data-note="${n}">${esc(st.notes[n].text)}</textarea></div>`).join("")
+    : `<div class="empty">Il diario è ancora bianco. Potete scrivere un ricordo dentro ogni missione.</div>`;
+  return `<main class="view"><div class="wrap">
+    <div class="page-head"><h1>I ricordi</h1><p>L’album fotografico e il diario del vostro Natale. Tutto facoltativo.</p></div>
+    <div class="panel"><h3>Album fotografico</h3>
+      <label class="lbl" for="albumday">Giornata</label><select class="field" id="albumday">${opts}</select>
+      <div class="row" style="margin-top:12px"><label class="btn btn-gold btn-small" style="cursor:pointer;width:100%">Aggiungi foto all’album<input type="file" accept="image/*" multiple data-photo="pick" class="sr"></label></div>
+      <p class="muted" style="margin-top:10px">Le foto restano salvate solo su questo dispositivo, in questa app.</p>
+      ${album}
+    </div>
+    <div class="panel" style="box-shadow:none;background:transparent;border:0;padding:0"><h3 style="font-size:22px;margin:10px 0">Diario dei ricordi</h3>${diary}</div>
+    <div class="spacer"></div></div></main>`;
+}
+
+function viewSettings(){
+  const st=S();
+  const cs = cloud.status==="cloud" ? `<span class="status-dot" style="background:#4C9A6A"></span>Sincronizzato con il tuo account Claude`
+    : cloud.status==="error" ? `<span class="status-dot" style="background:#C9A13B"></span>Sincronizzazione momentaneamente non riuscita: i dati sono al sicuro su questo dispositivo`
+    : `<span class="status-dot" style="background:#C9A13B"></span>Salvato su questo dispositivo`;
+  return `<main class="view"><div class="wrap">
+   <div class="page-head"><h1>Impostazioni</h1></div>
+   <div class="panel">
+     <div class="setting"><div><b>Suono magico</b><span class="muted">Si sente solo quando completate una missione.</span></div><button class="switch" role="switch" aria-checked="${prefs.sound}" data-act="toggle-sound" aria-label="Suono magico"></button></div>
+     <div class="setting"><div><b>Carillon di Natale</b><span class="muted">“Astro del ciel”, a volume basso. Parte solo se lo attivate.</span></div><button class="switch" role="switch" aria-checked="${prefs.music}" data-act="toggle-music" aria-label="Carillon di Natale"></button></div>
+   </div>
+   <div class="panel"><h3>Modalità anteprima</h3>
+     <p class="muted">Per Andrea: apre tutte le 24 giornate già oggi, per provare testi, missioni e animazioni. Non modifica il calendario reale e non salva stelline, ricordi o foto. All’uscita si torna esattamente dove eravate.</p>
+     ${preview.on?`<button class="btn btn-red" data-act="exit-preview">Esci dall’anteprima</button>`:`<button class="btn btn-gold" data-act="enter-preview">Entra in anteprima</button>`}
+   </div>
+   <div class="panel"><h3>Salvataggio</h3>
+     <p class="muted">${cs}.</p>
+     <p class="muted">Stelline, nome della squadra e diario si salvano da soli a ogni modifica e restano anche dopo aver chiuso l’app. Quando il calendario è aperto da Claude con il vostro account, vengono copiati anche nel vostro spazio privato, così li ritrovate su un altro dispositivo con lo stesso account.</p>
+     <p class="muted">Le fotografie invece restano solo su questo iPhone, dentro questa app: non vengono caricate online. Per non perderle, esportate ogni tanto un backup. Consiglio: usate sempre lo stesso iPhone e lo stesso account.</p>
+     <div class="row"><button class="btn btn-gold btn-small" data-act="export">Esporta backup</button><label class="btn btn-ghost btn-small" style="cursor:pointer">Importa backup<input type="file" id="importfile" accept="application/json,.json" class="sr"></label></div>
+   </div>
+   <div class="panel"><h3>Ricominciare da capo</h3><p class="muted">Cancella stelline, nome della squadra e diario. Le foto restano nell’album.</p><button class="btn btn-ghost btn-small" data-act="reset">Azzera i progressi</button></div>
+   <p class="muted" style="text-align:center;margin:20px 0">Stelline conquistate: ${count(st)} su 24</p>
+   <div class="spacer"></div></div></main>`;
+}
+
+/* =====================================================================
+   Sequenza del regalo
+   ===================================================================== */
+function celebrate(n, isNew){
+  const st=S(), c=count(st), before = isNew ? c-1 : c;
+  playChime();
+  const el=document.createElement("div");
+  el.className="celebrate"; el.setAttribute("role","dialog"); el.setAttribute("aria-modal","true"); el.setAttribute("aria-label","Stellina conquistata");
+  el.innerHTML = `<div class="sparkles" id="sp"></div><div class="cel-inner">
+    ${preview.on?`<span class="preview-note">Anteprima: nessuna stellina salvata</span>`:""}
+    <div class="cel-star"><div class="rays"></div><div class="halo"></div><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#lumi"/></svg></div>
+    <div class="cel-count">${icon("i-star")}<span id="celc">${before}</span>&nbsp;/ 24</div>
+    <div class="cel-lines">
+      <h2 class="l">BRAVISSIMI ANDREA, BEATRICE E BIANCA!</h2>
+      <p class="l">Un’altra stellina è tornata a brillare nel cielo di Natale!</p>
+      <p class="l" style="color:var(--gold-soft);font-style:italic">${esc(DAYS[n-1].star)}</p>
+      <p class="l">Adesso è arrivato il momento della vostra sorpresa quotidiana.</p>
+      <div class="gift l"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-gift"/></svg><strong>BIANCA E BEATRICE, POTETE APRIRE IL VOSTRO PACCHETTINO!</strong></div>
+    </div>
+    <div class="cel-actions l" id="celact">
+      ${n===24&&(c===24||preview.on)?`<button class="btn btn-gold" data-cel="parchment">Crea la pergamena ricordo</button>`:""}
+      ${n===24?`<button class="btn btn-ghost" data-cel="stars">Guarda tutte le 24 stelline</button>`:""}
+      <button class="btn ${n===24?"btn-ghost":"btn-gold"}" data-cel="home">Torna al villaggio</button>
+      <button class="btn btn-ghost" data-cel="close">Resta sulla missione</button>
+    </div></div>`;
+  document.body.appendChild(el);
+  document.body.style.overflow="hidden";
+  const sp=el.querySelector("#sp");
+  const burst=()=>{ for(let i=0;i<34;i++){ const s=document.createElement("i"); const a=Math.random()*Math.PI*2, r=120+Math.random()*220; s.style.left="50%"; s.style.top="30%"; s.style.setProperty("--dx",(Math.cos(a)*r).toFixed(0)+"px"); s.style.setProperty("--dy",(Math.sin(a)*r).toFixed(0)+"px"); s.style.animationDelay=(Math.random()*.6).toFixed(2)+"s"; const z=4+Math.random()*8; s.style.width=s.style.height=z+"px"; sp.appendChild(s);} };
+  requestAnimationFrame(()=>{ el.classList.add("show"); setTimeout(()=>{ el.classList.add("lit"); burst(); },250); });
+  setTimeout(()=>{ const cc=el.querySelector("#celc"); if(cc) cc.textContent=c; }, 1700);
+  const lines=[...el.querySelectorAll(".l")];
+  lines.forEach((l,i)=>setTimeout(()=>l.classList.add("in"),1900+i*650));
+  setTimeout(burst,1900+4*650);
+  el.addEventListener("click",(e)=>{
+    const b=e.target.closest("[data-cel]"); if(!b) return;
+    const a=b.dataset.cel;
+    el.classList.remove("show"); document.body.style.overflow="";
+    setTimeout(()=>el.remove(),450);
+    if(a==="home"){ ui.view="home"; ui.day=null; render(); window.scrollTo(0,0); }
+    else if(a==="parchment"){ ui.view="parchment"; ui.day=null; render(); window.scrollTo(0,0); }
+    else if(a==="stars"){ ui.view="stars"; render(); window.scrollTo(0,0); }
+    else render();
+  });
+  setTimeout(()=>{ const f=el.querySelector("[data-cel]"); if(f) f.focus({preventScroll:true}); },1900+5*650);
+}
+function completeMission(n){
+  const st=S();
+  if(dayStatus(n)==="locked"){ toast("Questa giornata non è ancora disponibile."); return; }
+  if(st.completed[n]){ celebrate(n,false); return; }   // nessuna stellina doppia
+  st.completed[n]=new Date().toISOString();
+  persist();
+  render();
+  celebrate(n,true);
+}
+
+/* =====================================================================
+   Pergamena ricordo A4 (300 dpi) – disegnata su canvas
+   ===================================================================== */
+let parch={key:null,url:null,canvas:null,busy:false,sel:null};
+function svgImage(svg){ return new Promise((res,rej)=>{ const img=new Image(); img.onload=()=>res(img); img.onerror=()=>rej(new Error("svg")); img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg); }); }
+function standaloneSVG(inner,w,h){
+  const sp=document.querySelector("body > svg"), defs=sp?sp.innerHTML:"";
+  return inner.replace(/<svg ([^>]*)>/,(m,a)=>`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${w}" height="${h}" ${a}>${defs}`).replace(/ href="#/g,' xlink:href="#');
+}
+function starPath(ctx,cx,cy,R,inner){
+  ctx.beginPath();
+  for(let i=0;i<10;i++){ const a=-Math.PI/2+i*Math.PI/5, r=i%2?R*(inner||.45):R; const x=cx+Math.cos(a)*r, y=cy+Math.sin(a)*r; i?ctx.lineTo(x,y):ctx.moveTo(x,y); }
+  ctx.closePath();
+}
+function wrapText(ctx,text,x,y,maxW,lh){
+  const words=text.split(" "); let line="", lines=[];
+  for(const w of words){ const t=line?line+" "+w:w; if(ctx.measureText(t).width>maxW && line){ lines.push(line); line=w; } else line=t; }
+  if(line) lines.push(line);
+  lines.forEach((l,i)=>ctx.fillText(l,x,y+i*lh));
+  return y+lines.length*lh;
+}
+function ornament(ctx,cx,y,w){
+  ctx.save(); ctx.strokeStyle="#B88F45"; ctx.fillStyle="#C6A15B"; ctx.lineWidth=3;
+  ctx.beginPath(); ctx.moveTo(cx-w/2,y); ctx.lineTo(cx-40,y); ctx.moveTo(cx+40,y); ctx.lineTo(cx+w/2,y); ctx.stroke();
+  [[-w/2,0],[w/2,0]].forEach(([dx])=>{ ctx.beginPath(); ctx.arc(cx+dx,y,6,0,Math.PI*2); ctx.fill(); });
+  starPath(ctx,cx,y,22); ctx.fill(); ctx.restore();
+}
+function defaultParchSel(){
+  const ps=photoCache.filter(p=>p.blob instanceof Blob); const sel=[];
+  [14,13,24,1,8,6].forEach(d=>{ const p=ps.find(x=>x.day===d); if(p && sel.length<4 && !sel.includes(p.id)) sel.push(p.id); });
+  for(const p of ps){ if(sel.length>=4) break; if(!sel.includes(p.id)) sel.push(p.id); }
+  return sel;
+}
+function viewParchment(){
+  const st=S(), ok=count(st)===24||preview.on;
+  if(!parch.sel) parch.sel=defaultParchSel();
+  parch.sel=parch.sel.filter(id=>photoCache.some(p=>p.id===id));
+  const ps=photoCache.filter(p=>p.blob instanceof Blob);
+  const picker = ps.length ? `<div class="panel"><h3>Le foto della pergamena</h3><p class="muted">Scegliete fino a 4 foto ricordo. Toccatele per aggiungerle o toglierle.</p>
+     <div class="thumbs pick">${ps.map(p=>{ const on=parch.sel.includes(p.id); return `<button data-act="psel" data-id="${esc(p.id)}" aria-pressed="${on}" aria-label="${on?"Togli":"Aggiungi"} la foto${p.day?" del giorno "+p.day:""}"><img src="${esc(photoURL(p))}" alt="" loading="lazy">${on?`<span class="pick-n">${parch.sel.indexOf(p.id)+1}</span>`:""}</button>`; }).join("")}</div></div>`
+   : `<div class="note">Nell’album non ci sono ancora foto: se le aggiungete, potrete inserirne fino a 4 nella pergamena.</div>`;
+  return `<main class="view"><div class="wrap">
+   <div class="page-head"><h1>La pergamena ricordo</h1><p>Il riepilogo del vostro percorso in formato A4, da stampare e incorniciare.</p></div>
+   ${preview.on?`<div class="note">Anteprima: la pergamena usa le stelline dell’anteprima.</div>`:""}
+   ${ok?`${picker}<div class="parch-frame" id="parchbox"><div class="empty" style="padding-top:45%">Sto preparando la pergamena…</div></div>
+   <div class="row" style="margin:18px 0 10px"><button class="btn btn-gold" data-act="dl-pdf" id="btnpdf" disabled>Scarica PDF A4</button><button class="btn btn-ghost" data-act="dl-png" id="btnpng" disabled>Scarica immagine</button></div>
+   <p class="muted">Per la stampa: formato A4, “dimensioni reali” (100%), carta opaca avorio o cartoncino. Il file è ad alta risoluzione, adatto anche alla copisteria.</p>`
+   :`<div class="empty">La pergamena si sblocca quando tutte le 24 stelline sono tornate a brillare. Ne mancano ${24-count(st)}.</div>`}
+   <button class="btn btn-ghost" data-act="home" style="margin-top:8px">Torna al villaggio</button>
+   <div class="spacer"></div></div></main>`;
+}
+function loadBlobImage(blob){
+  return new Promise((res,rej)=>{ const u=URL.createObjectURL(blob), img=new Image(); img.onload=()=>{ res(img); setTimeout(()=>URL.revokeObjectURL(u),1000); }; img.onerror=()=>{ URL.revokeObjectURL(u); rej(new Error("img")); }; img.src=u; });
+}
+/* Ghirlanda di abete con lucine, palline, bacche e fiocchi rossi agli angoli */
+function drawGarlandFrame(ctx,W,H,g){
+  const r=rnd(1224), pts=[], step=5;
+  for(let x=g;x<=W-g;x+=step){ pts.push([x,g]); pts.push([x,H-g]); }
+  for(let y=g;y<=H-g;y+=step){ pts.push([g,y]); pts.push([W-g,y]); }
+  const greens=["#173323","#1E3D2B","#24492F","#2C5539","#335F41","#1A3A27","#3E6B4A"];
+  ctx.save(); ctx.lineCap="round";
+  ctx.fillStyle="rgba(40,30,15,.10)"; ctx.strokeStyle="rgba(40,30,15,.10)"; ctx.lineWidth=110; ctx.strokeRect(g+6,g+10,W-2*g,H-2*g);
+  for(let pass=0;pass<2;pass++){
+    for(const [px,py] of pts){
+      const n=pass?3:4;
+      for(let k=0;k<n;k++){
+        const a=r()*Math.PI*2, len=(pass?16:22)+r()*(pass?24:30);
+        ctx.strokeStyle=greens[Math.min(greens.length-1,Math.floor(r()*4)+(pass?3:0))]; ctx.lineWidth=pass?3:3.6;
+        ctx.beginPath(); ctx.moveTo(px+(r()-.5)*14,py+(r()-.5)*14); ctx.lineTo(px+Math.cos(a)*len,py+Math.sin(a)*len); ctx.stroke();
+      }
+    }
+  }
+  // spolverata di neve
+  ctx.strokeStyle="rgba(250,252,250,.75)"; ctx.lineWidth=2.6;
+  for(let i=0;i<pts.length;i+=3){ if(r()<.35){ const [px,py]=pts[i]; const a=-Math.PI/2+(r()-.5)*1.6, len=8+r()*14; ctx.beginPath(); ctx.moveTo(px+(r()-.5)*30,py+(r()-.5)*30); ctx.lineTo(px+Math.cos(a)*len,py+Math.sin(a)*len); ctx.stroke(); } }
+  // percorso lungo il perimetro per le decorazioni
+  const per=2*(W-2*g)+2*(H-2*g);
+  const at=d=>{ d=((d%per)+per)%per; const w=W-2*g, h=H-2*g; if(d<w) return [g+d,g]; d-=w; if(d<h) return [W-g,g+d]; d-=h; if(d<w) return [W-g-d,H-g]; d-=w; return [g,H-g-d]; };
+  const nearCorner=([x,y])=>(Math.abs(x-g)<170||Math.abs(x-(W-g))<170)&&(Math.abs(y-g)<170||Math.abs(y-(H-g))<170);
+  // lucine calde
+  const bulbs=["#FFE9B8","#FFD27A","#FFF6DE","#F6B95E","#E9776C"];
+  for(let d=0;d<per;d+=74){
+    const [x0,y0]=at(d); if(nearCorner([x0,y0])) continue;
+    const x=x0+(r()-.5)*40, y=y0+(r()-.5)*40, c=bulbs[Math.floor(r()*bulbs.length)];
+    const gl=ctx.createRadialGradient(x,y,0,x,y,34); gl.addColorStop(0,c); gl.addColorStop(.25,c+"AA"); gl.addColorStop(1,c+"00");
+    ctx.fillStyle=gl; ctx.beginPath(); ctx.arc(x,y,34,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle="#FFFBEF"; ctx.beginPath(); ctx.arc(x,y,6,0,Math.PI*2); ctx.fill();
+  }
+  // palline, pigne e bacche
+  let i=0;
+  for(let d=37;d<per;d+=230){
+    const [x0,y0]=at(d); if(nearCorner([x0,y0])) continue; const x=x0+(r()-.5)*30, y=y0+(r()-.5)*30; i++;
+    if(i%3===0){ // pigna
+      ctx.save(); ctx.translate(x,y); ctx.rotate(r()*Math.PI); ctx.fillStyle="#6B4528"; ctx.beginPath(); ctx.ellipse(0,0,15,26,0,0,Math.PI*2); ctx.fill();
+      ctx.strokeStyle="#4A2E19"; ctx.lineWidth=2; for(let j=-18;j<20;j+=7){ ctx.beginPath(); ctx.moveTo(-13,j); ctx.quadraticCurveTo(0,j+6,13,j); ctx.stroke(); } ctx.restore();
+    } else if(i%3===1){ // pallina
+      const c=r()<.5?["#B23A3F","#7A1F24"]:["#E2C27A","#A8813A"], rad=22;
+      const bg=ctx.createRadialGradient(x-7,y-8,2,x,y,rad); bg.addColorStop(0,"#FFFFFF"); bg.addColorStop(.18,c[0]); bg.addColorStop(1,c[1]);
+      ctx.fillStyle=bg; ctx.beginPath(); ctx.arc(x,y,rad,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle="#B9A06A"; ctx.fillRect(x-6,y-rad-7,12,9);
+    } else { // bacche
+      for(let j=0;j<3;j++){ const bx=x+(j-1)*12+(r()-.5)*6, by=y+(r()-.5)*10; const bg=ctx.createRadialGradient(bx-3,by-3,1,bx,by,9); bg.addColorStop(0,"#FF8A8A"); bg.addColorStop(1,"#9A1E24"); ctx.fillStyle=bg; ctx.beginPath(); ctx.arc(bx,by,9,0,Math.PI*2); ctx.fill(); }
+    }
+  }
+  // fiocchi rossi agli angoli
+  [[g,g],[W-g,g],[g,H-g],[W-g,H-g]].forEach(([x,y])=>drawBow(ctx,x,y,1));
+  ctx.restore();
+}
+function drawBow(ctx,x,y,s){
+  ctx.save(); ctx.translate(x,y); ctx.scale(s,s);
+  const rib="#A3262E", dark="#6E141B", light="#D45A60";
+  ctx.fillStyle=rib; ctx.strokeStyle=dark; ctx.lineWidth=3;
+  // code
+  [[-1],[1]].forEach(([d])=>{ ctx.beginPath(); ctx.moveTo(0,8); ctx.quadraticCurveTo(d*30,60,d*24,110); ctx.lineTo(d*44,98); ctx.quadraticCurveTo(d*44,56,d*10,6); ctx.closePath(); ctx.fill(); ctx.stroke(); });
+  // anelli
+  [[-1],[1]].forEach(([d])=>{ ctx.beginPath(); ctx.moveTo(0,0); ctx.bezierCurveTo(d*30,-60,d*96,-46,d*86,-4); ctx.bezierCurveTo(d*80,30,d*30,22,0,0); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle=light; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(d*14,-12); ctx.bezierCurveTo(d*34,-40,d*70,-36,d*74,-12); ctx.stroke(); ctx.strokeStyle=dark; ctx.lineWidth=3; });
+  ctx.beginPath(); ctx.ellipse(0,0,16,20,0,0,Math.PI*2); ctx.fillStyle="#8E1E26"; ctx.fill(); ctx.stroke();
+  ctx.restore();
+}
+function drawPolaroid(ctx,img,cx,cy,w,rot,caption){
+  const pad=w*.06, ph=w-pad*2, h=pad+ph+w*.17;
+  ctx.save(); ctx.translate(cx,cy); ctx.rotate(rot*Math.PI/180);
+  ctx.shadowColor="rgba(60,40,20,.35)"; ctx.shadowBlur=28; ctx.shadowOffsetY=12;
+  ctx.fillStyle="#FFFDF8"; ctx.fillRect(-w/2,-h/2,w,h); ctx.shadowColor="transparent";
+  const sw=img.naturalWidth||img.width, sh=img.naturalHeight||img.height, sc=Math.max(ph/sw,ph/sh), cw=ph/sc, chh=ph/sc;
+  ctx.drawImage(img,(sw-cw)/2,(sh-chh)/2,cw,chh,-w/2+pad,-h/2+pad,ph,ph);
+  ctx.strokeStyle="rgba(0,0,0,.08)"; ctx.lineWidth=2; ctx.strokeRect(-w/2+pad,-h/2+pad,ph,ph);
+  if(caption){ ctx.fillStyle="#3B4A42"; ctx.font="italic 400 36px Fraunces, Georgia, serif"; ctx.textAlign="center"; ctx.fillText(caption,0,h/2-w*.055); }
+  // nastro adesivo
+  ctx.fillStyle="rgba(230,214,170,.75)"; ctx.save(); ctx.rotate(-4*Math.PI/180); ctx.fillRect(-48,-h/2-16,96,34); ctx.restore();
+  ctx.restore();
+}
+async function drawParchment(){
+  const st=S(), W=2480, H=3508;
+  try{ await Promise.all(["600 120px Fraunces","italic 400 60px Fraunces","400 40px Fraunces","700 40px Mulish","600 40px Mulish"].map(f=>document.fonts.load(f))); }catch(e){}
+  const photos=[];
+  for(const id of (parch.sel||[])){ const p=photoCache.find(x=>x.id===id); if(p && p.blob instanceof Blob){ try{ photos.push({img:await loadBlobImage(p.blob),day:p.day}); }catch(e){} } }
+  const cv=document.createElement("canvas"); cv.width=W; cv.height=H; const ctx=cv.getContext("2d");
+  // carta pergamena
+  let gr=ctx.createRadialGradient(W/2,H*.45,200,W/2,H/2,H*.75); gr.addColorStop(0,"#FAF3E3"); gr.addColorStop(.6,"#F1E4C8"); gr.addColorStop(1,"#D9C193");
+  ctx.fillStyle=gr; ctx.fillRect(0,0,W,H);
+  const r=rnd(2026);
+  for(let i=0;i<26;i++){ const x=r()*W, y=r()*H, rad=200+r()*500; const gg=ctx.createRadialGradient(x,y,0,x,y,rad); gg.addColorStop(0,`rgba(160,120,60,${(.025+r()*.035).toFixed(3)})`); gg.addColorStop(1,"rgba(160,120,60,0)"); ctx.fillStyle=gg; ctx.fillRect(x-rad,y-rad,rad*2,rad*2); }
+  for(let i=0;i<14000;i++){ ctx.fillStyle=`rgba(${r()<.5?"110,80,40":"255,255,245"},${(r()*.07).toFixed(3)})`; ctx.fillRect(r()*W,r()*H,1+r()*2.5,1+r()*2.5); }
+  // cornice: ghirlanda + filetto dorato interno
+  const gI=128; drawGarlandFrame(ctx,W,H,gI);
+  ctx.strokeStyle="#C6A15B"; ctx.lineWidth=3; ctx.strokeRect(220,220,W-440,H-440);
+  ctx.strokeStyle="rgba(143,52,56,.45)"; ctx.lineWidth=2; ctx.strokeRect(236,236,W-472,H-472);
+  // misure del contenuto
+  const top=300, limit=H-300, cx=W/2, hasTeam=!!(st.team&&st.team.name), rowH=56;
+  const below = 560+(hasTeam?70:0)+150 + (photos.length?600:0) + 40+12*rowH + 380;
+  const aw=1560, ah=Math.max(460,Math.min(900,limit-top-below)), ax=cx-aw/2, ay=top, ry=Math.min(aw/2,ah*.62);
+  const arch=(o)=>{ o=o||0; ctx.beginPath(); ctx.moveTo(ax-o,ay+ah+o); ctx.lineTo(ax-o,ay+ry); ctx.ellipse(cx,ay+ry,aw/2+o,ry+o,0,Math.PI,0); ctx.lineTo(ax+aw+o,ay+ah+o); ctx.closePath(); };
+  try{
+    const img=await svgImage(standaloneSVG(heroSVG(24),4000,1200));
+    const sw=1920, sh=Math.round(sw*ah/aw), sy=Math.max(0,Math.min(1200-sh,340));
+    ctx.save(); arch(); ctx.clip(); ctx.drawImage(img,2000-sw/2,sy,sw,sh,ax,ay,aw,ah); ctx.restore();
+  }catch(e){ ctx.save(); arch(); ctx.fillStyle="#16261F"; ctx.fill(); ctx.restore(); }
+  arch(); ctx.strokeStyle="#B88F45"; ctx.lineWidth=12; ctx.stroke();
+  arch(20); ctx.strokeStyle="#C6A15B"; ctx.lineWidth=3; ctx.stroke();
+  // titoli
+  ctx.textAlign="center"; ctx.textBaseline="alphabetic";
+  let y=ay+ah+190;
+  ctx.fillStyle="#233D32"; ctx.font="600 150px Fraunces, Georgia, serif"; ctx.fillText("Il Natale di Bianca",cx,y);
+  ctx.fillStyle="#9C7A38"; ctx.font="italic 400 74px Fraunces, Georgia, serif"; ctx.fillText("La missione delle 24 stelline",cx,y+96);
+  ornament(ctx,cx,y+164,900);
+  ctx.fillStyle="#8F3438"; ctx.font="700 44px Mulish, Helvetica, sans-serif"; try{ ctx.letterSpacing="8px"; }catch(e){}
+  ctx.fillText("1 – 24 DICEMBRE 2026",cx,y+250); try{ ctx.letterSpacing="0px"; }catch(e){}
+  ctx.fillStyle="#233D32"; ctx.font="italic 400 68px Fraunces, Georgia, serif"; ctx.fillText("Andrea, Beatrice e Bianca",cx,y+345);
+  y+=345;
+  if(hasTeam){ ctx.fillStyle="#5A6A60"; ctx.font="600 44px Mulish, Helvetica, sans-serif"; y+=70; ctx.fillText("Squadra “"+st.team.name+"”",cx,y); }
+  ctx.fillStyle="#3B4A42"; ctx.font="400 46px Fraunces, Georgia, serif";
+  y=wrapText(ctx,"Ventiquattro giorni, ventiquattro missioni e ventiquattro stelline riportate nel cielo del Polo Nord, insieme a Lumi.",cx,y+96,1700,62);
+  // foto ricordo
+  if(photos.length){
+    const n=photos.length, w=n>=4?420:n===3?470:520, gap=n>=4?50:70, total=n*w+(n-1)*gap, rots=[-4,2.5,-2,3.5], cyP=y+300;
+    photos.forEach((p,i)=>drawPolaroid(ctx,p.img,cx-total/2+w/2+i*(w+gap),cyP+(i%2?14:-6),w,rots[i%4],p.day?`Giorno ${p.day}`:"Natale 2026"));
+    y=cyP+300;
+  }
+  // le 24 missioni su due colonne
+  const gy=y+40, colX=[380,1290];
+  ctx.strokeStyle="rgba(184,143,69,.5)"; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(cx,gy-14); ctx.lineTo(cx,gy+12*rowH-14); ctx.stroke();
+  DAYS.forEach((d,i)=>{
+    const col=i<12?0:1, row=i%12, x=colX[col], yy=gy+row*rowH+24, done=!!st.completed[d.n];
+    ctx.save(); starPath(ctx,x,yy-13,19); if(done){ ctx.fillStyle=d.special?"#8F3438":"#C6A15B"; ctx.fill(); } else { ctx.strokeStyle="#C6A15B"; ctx.lineWidth=2.5; ctx.stroke(); } ctx.restore();
+    ctx.textAlign="left"; ctx.fillStyle="#8F3438"; ctx.font="700 34px Mulish, Helvetica, sans-serif"; ctx.fillText(String(d.n),x+38,yy);
+    ctx.fillStyle="#233D32"; ctx.font="400 38px Fraunces, Georgia, serif"; ctx.fillText(d.title,x+94,yy);
+  });
+  y=gy+12*rowH+50; ctx.textAlign="center";
+  ornament(ctx,cx,y,600);
+  try{ const lumi=await svgImage(standaloneSVG(`<svg viewBox="0 0 100 100"><use href="#lumi" x="0" y="0" width="100" height="100"/></svg>`,400,400)); ctx.fillStyle="#F6EDD8"; ctx.beginPath(); ctx.arc(cx,y,60,0,Math.PI*2); ctx.fill(); ctx.drawImage(lumi,cx-78,y-80,156,156); }catch(e){}
+  ctx.fillStyle="#3B4A42"; ctx.font="italic 400 50px Fraunces, Georgia, serif";
+  y=wrapText(ctx,"«Il regalo più bello di questo Natale non lo avete trovato sotto l’albero: lo avete vissuto ogni giorno, insieme.»",cx,y+112,1700,68);
+  ctx.fillStyle="#8F3438"; ctx.font="italic 400 48px Fraunces, Georgia, serif"; ctx.fillText("Babbo Natale",cx,y+16);
+  return cv;
+}
+function parchKey(){ const st=S(); return JSON.stringify([Object.keys(st.completed).sort(),st.team&&st.team.name,preview.on,parch.sel]); }
+async function makeParchment(){
+  const box=document.getElementById("parchbox"); if(!box) return;
+  const key=parchKey();
+  if(parch.url && parch.key===key){ box.innerHTML=`<img src="${parch.url}" alt="Pergamena ricordo del Natale di Bianca">`; enableParch(); return; }
+  if(parch.busy) return; parch.busy=true;
+  try{
+    const cv=await drawParchment();
+    parch.canvas=cv; parch.url=cv.toDataURL("image/jpeg",.9); parch.key=key;
+    const b=document.getElementById("parchbox"); if(b) b.innerHTML=`<img src="${parch.url}" alt="Pergamena ricordo del Natale di Bianca">`;
+    enableParch();
+  }catch(e){ console.error(e); const b=document.getElementById("parchbox"); if(b) b.innerHTML=`<div class="empty">Non sono riuscito a preparare la pergamena. Riprovate tra un attimo.</div>`; }
+  parch.busy=false;
+}
+function enableParch(){ ["btnpdf","btnpng"].forEach(id=>{ const e=document.getElementById(id); if(e) e.disabled=false; }); }
+async function saveBlob(filename,blob){
+  let dl=null; try{ dl=window.claude && window.claude.use ? await window.claude.use("downloads") : null; }catch(e){}
+  if(dl){ try{ const r=await dl.save({filename,data:blob}); if(r && r.status==="saved") toast("File scaricato."); return; }catch(e){ if(e && e.code==="dismissed") return; } }
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=filename; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);
+}
+function loadScript(src){ return new Promise((res,rej)=>{ const s=document.createElement("script"); s.src=src; s.onload=()=>res(); s.onerror=()=>rej(new Error("script")); document.head.appendChild(s); }); }
+async function downloadParchPDF(){
+  if(!parch.canvas) return;
+  try{
+    toast("Preparo il PDF…");
+    if(!window.jspdf) await loadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+    const doc=new window.jspdf.jsPDF({unit:"mm",format:"a4",orientation:"portrait"});
+    doc.addImage(parch.canvas.toDataURL("image/jpeg",.93),"JPEG",0,0,210,297);
+    await saveBlob("Il-Natale-di-Bianca-pergamena-A4.pdf",doc.output("blob"));
+  }catch(e){ toast("Non riesco a creare il PDF: scaricate l’immagine e stampatela in A4."); }
+}
+function downloadParchPNG(){
+  if(!parch.canvas) return;
+  parch.canvas.toBlob(b=>{ if(b) saveBlob("Il-Natale-di-Bianca-pergamena-A4.png",b); else toast("Non riesco a creare l’immagine."); },"image/png");
+}
+/* =====================================================================
+   Backup
+   ===================================================================== */
+function blobToDataURL(b){ return new Promise((res)=>{ const r=new FileReader(); r.onload=()=>res(r.result); r.onerror=()=>res(""); r.readAsDataURL(b); }); }
+async function exportBackup(){
+  try{
+    const photos=[];
+    for(const p of photoCache){ const data = p.blob instanceof Blob ? await blobToDataURL(p.blob) : (p.data||""); if(data) photos.push({id:p.id,day:p.day,t:p.t,data}); }
+    const payload = JSON.stringify({app:"natale-di-bianca",version:1,exported:new Date().toISOString(),state,photos});
+    const filename = "natale-di-bianca-backup-"+new Date().toISOString().slice(0,10)+".json";
+    let dl=null; try{ dl = window.claude && window.claude.use ? await window.claude.use("downloads") : null; }catch(e){}
+    if(dl){
+      try{ const r = await dl.save({filename, data:new Blob([payload],{type:"application/json"})}); if(r && r.status==="saved") toast("Backup esportato."); return; }
+      catch(e){ if(e && e.code==="dismissed") return; }
+    }
+    // ripiego: download diretto (funziona quando la pagina è aperta da sola)
+    const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([payload],{type:"application/json"})); a.download=filename; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);
+    toast("Backup preparato. Se non parte il download, aprite il calendario dal browser.");
+  }catch(e){ toast("Non sono riuscito a creare il backup. Riprovate tra poco."); }
+}
+async function importBackup(file){
+  try{
+    const txt = await file.text(); const data = safeParse(txt);
+    if(!data || data.app!=="natale-di-bianca" || !data.state) { toast("Questo file non è un backup del Natale di Bianca."); return; }
+    if(preview.on){ toast("Uscite dall’anteprima per importare un backup."); return; }
+    state = merge(state, data.state); persist();
+    let n=0;
+    if(Array.isArray(data.photos)){
+      const have = new Set(photoCache.map(p=>p.id));
+      for(const p of data.photos){
+        if(!p || have.has(p.id) || typeof p.data!=="string" || !p.data.startsWith("data:image/")) continue;
+        try{ const blob = await (await fetch(p.data)).blob(); await idbPut({id:String(p.id),day:+p.day||0,t:+p.t||Date.now(),blob}); n++; }catch(e){}
+      }
+      await refreshPhotos();
+    }
+    toast("Backup importato"+(n?` con ${n} foto.`:"."));
+    render();
+  }catch(e){ toast("Non riesco a leggere il file di backup."); }
+}
+
+/* =====================================================================
+   Eventi
+   ===================================================================== */
+function openDay(n){
+  if(!(n>=1&&n<=24)) return;
+  const s=dayStatus(n);
+  if(s==="locked"){
+    const u=unlocked();
+    toast(u===0 ? "Il calendario si apre il 1° dicembre." : `La finestra ${n} si apre il ${n} dicembre.`);
+    return;
+  }
+  ui.view="day"; ui.day=n; ui.phase="intro";
+  render(); window.scrollTo(0,0);
+}
+document.addEventListener("click",(e)=>{
+  const b=e.target.closest("[data-act]"); if(!b) return;
+  const a=b.dataset.act;
+  try{
+    switch(a){
+      case "home": ui.view="home"; ui.day=null; render(); window.scrollTo(0,0); break;
+      case "go": ui.view=b.dataset.view; ui.day=null; render(); window.scrollTo(0,0); break;
+      case "open": openDay(+b.dataset.day); break;
+      case "start": ui.phase="mission"; render(); { const p=document.querySelector(".panel"); if(p) p.scrollIntoView({behavior:"smooth",block:"start"}); } break;
+      case "check": { const n=ui.day, i=+b.dataset.i; ui.checks[n]=ui.checks[n]||{}; ui.checks[n][i]=!ui.checks[n][i]; b.setAttribute("aria-pressed",String(!!ui.checks[n][i])); break; }
+      case "complete": {
+        const ta=document.querySelector("textarea[data-note]"); if(ta) ta.dispatchEvent(new Event("change"));
+        const tn=document.getElementById("teamname"); if(tn && tn.value.trim() !== (S().team?S().team.name:"")) tn.dispatchEvent(new Event("change"));
+        completeMission(ui.day); break; }
+      case "replay": celebrate(ui.day,false); break;
+      case "toggle-sound": prefs.sound=!prefs.sound; savePrefs(); if(prefs.sound){ audio(); } render(); toast(prefs.sound?"Suoni attivi.":"Suoni disattivati."); break;
+      case "toggle-music": prefs.music=!prefs.music; if(prefs.music) startMusic(); else stopMusic(); render(); break;
+      case "enter-preview": preview={on:true, sim:"all", state:JSON.parse(JSON.stringify(state))}; ui.view="home"; render(); window.scrollTo(0,0); toast("Anteprima attiva: niente viene salvato."); break;
+      case "exit-preview": preview={on:false, sim:"all", state:null}; ui.view="home"; ui.day=null; render(); window.scrollTo(0,0); toast("Siete tornati al calendario reale."); break;
+      case "export": exportBackup(); break;
+      case "reset":
+        if(preview.on){ toast("Uscite dall’anteprima per azzerare i progressi."); break; }
+        if(confirm("Volete davvero cancellare tutte le stelline, il nome della squadra e il diario?") && confirm("Ultima conferma: l’operazione non si può annullare.")){
+          state = emptyState(); try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(err){} scheduleCloud(); render(); toast("Progressi azzerati.");
+        }
+        break;
+      case "photo": showPhoto(b.dataset.id); break;
+      case "psel": { const id=b.dataset.id; parch.sel=parch.sel||[]; const i=parch.sel.indexOf(id); if(i>=0) parch.sel.splice(i,1); else if(parch.sel.length<4) parch.sel.push(id); else { toast("Massimo 4 foto: toglietene una per sceglierne un’altra."); break; } render(); break; }
+      case "dl-pdf": downloadParchPDF(); break;
+      case "dl-png": downloadParchPNG(); break;
+    }
+  }catch(err){ console.error(err); toast("Qualcosa non ha funzionato. Riprovate."); }
+});
+function showPhoto(id){
+  const p=photoCache.find(x=>x.id===id); if(!p) return;
+  const m=document.createElement("div"); m.className="modal"; m.setAttribute("role","dialog"); m.setAttribute("aria-modal","true");
+  m.innerHTML=`<div class="box"><img src="${esc(photoURL(p))}" alt="Foto${p.day?" del giorno "+p.day:""}"><p class="muted" style="margin:10px 0">${p.day?`Giorno ${p.day} – ${esc(DAYS[p.day-1].title)}`:"Foto del Natale"}</p><div class="row"><button class="btn btn-gold btn-small" data-m="close">Chiudi</button><button class="btn btn-ghost btn-small" data-m="del">Elimina foto</button></div></div>`;
+  document.body.appendChild(m);
+  m.addEventListener("click",async (e)=>{
+    if(e.target===m){ m.remove(); return; }
+    const b=e.target.closest("[data-m]"); if(!b) return;
+    if(b.dataset.m==="del"){ if(!confirm("Eliminare questa foto dall’album?")) return; await idbDel(id); urlCache.delete(id); await refreshPhotos(); toast("Foto eliminata."); render(); }
+    m.remove();
+  });
+}
+document.addEventListener("keydown",(e)=>{ if(e.key==="Escape"){ const m=document.querySelector(".modal"); if(m) m.remove(); } });
+window.addEventListener("error",()=>toast("Qualcosa non ha funzionato. I progressi sono salvati: ricaricate la pagina se serve."));
+window.addEventListener("unhandledrejection",(e)=>{ console.error(e.reason); });
+// cambio di giorno: ricontrolla ogni 30 secondi e al ritorno in primo piano
+setInterval(()=>{ if(!preview.on && unlocked()!==currentUnlockedSnapshot){ currentUnlockedSnapshot=unlocked(); if(ui.view==="home") render(); } },30000);
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ currentUnlockedSnapshot=unlocked(); if(ui.view==="home") render(); } else if(prefs.music){ prefs.music=false; stopMusic(); } });
+window.addEventListener("storage",(e)=>{ if(e.key===LS_KEY && !preview.on){ loadLocal(); render(); } });
+
+/* Avvio */
+buildGarland();
+loadLocal();
+currentUnlockedSnapshot = unlocked();
+render();
+refreshPhotos().then(()=>{ if(photoCache.length) render(); });
+initCloud();
+</script>
+</body>
+</html>
